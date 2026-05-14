@@ -1,0 +1,2878 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Afandou — Rodos Golf Club</title>
+<meta name="description" content="An eighteen-hole championship course on the eastern coast of Rhodes. Designed by Donald Harradine, open since 1973." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400;1,9..144,500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=DM+Mono:wght@300;400;500&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<style>
+/* ------------------------------------------------------------------ tokens */
+:root{
+  --marble:#F2ECDF;
+  --paper:#E8DFCD;
+  --aegean:#0E3A47;
+  --aegean-soft:#1F5260;
+  --terracotta:#B8552E;
+  --terracotta-soft:#D17A52;
+  --olive:#7A7A4C;
+  --char:#1B1A17;
+  --char-soft:#3a3833;
+  --rule:rgba(27,26,23,.18);
+  --rule-soft:rgba(27,26,23,.09);
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{
+  background:var(--marble);
+  color:var(--char);
+  font-family:"Newsreader","Spectral",Georgia,serif;
+  font-size:17px;
+  line-height:1.65;
+  font-weight:400;
+  overflow-x:hidden;
+}
+::selection{background:var(--terracotta);color:var(--marble)}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* ---------------------------------------------------------------- grain */
+.grain{
+  position:fixed;inset:0;pointer-events:none;z-index:200;
+  opacity:.05;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* ------------------------------------------------------------- typography */
+.display{
+  font-family:"Fraunces","Spectral",Georgia,serif;
+  font-variation-settings:"opsz" 144;
+  letter-spacing:-.02em;
+  line-height:.92;
+  color:var(--char);
+}
+.smallcaps{
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;
+  text-transform:uppercase;
+  letter-spacing:.18em;
+  font-size:11.5px;
+  font-weight:400;
+  color:var(--aegean);
+}
+.mono{font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;letter-spacing:.04em}
+
+/* ------------------------------------------------------------------ layout */
+.wrap{
+  width:min(1320px,100% - 56px);
+  margin-inline:auto;
+}
+@media (max-width:720px){ .wrap{ width:calc(100% - 36px) } }
+
+/* ============================================================ NAV */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:22px 0;
+  transition:background .4s var(--ease), backdrop-filter .4s var(--ease);
+}
+.nav.scrolled{
+  background:color-mix(in srgb, var(--marble) 86%, transparent);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{
+  font-family:"Fraunces","Spectral",Georgia,serif;
+  font-style:italic;
+  font-weight:400;
+  font-size:22px;
+  letter-spacing:-.01em;
+  color:var(--aegean);
+}
+.brand sup{font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:9.5px;letter-spacing:.14em;font-style:normal;margin-left:8px;vertical-align:8px;color:var(--terracotta)}
+.navlinks{display:flex;gap:30px;align-items:center}
+.navlinks a{
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:11.5px;
+  text-transform:uppercase;letter-spacing:.18em;
+  color:var(--char-soft);
+  position:relative;padding:6px 0;
+  transition:color .25s var(--ease);
+}
+.navlinks a::after{
+  content:"";position:absolute;left:0;bottom:0;height:1px;width:0;
+  background:var(--terracotta);transition:width .35s var(--ease);
+}
+.navlinks a:hover{color:var(--aegean)}
+.navlinks a:hover::after{width:100%}
+.navlinks .book{
+  border:1px solid var(--aegean);color:var(--aegean);
+  padding:9px 16px;border-radius:0;
+  transition:background .25s var(--ease),color .25s var(--ease);
+}
+.navlinks .book:hover{background:var(--aegean);color:var(--marble)}
+.navlinks .book::after{display:none}
+@media (max-width:820px){ .navlinks a:not(.book){display:none} }
+
+/* ============================================================ HERO */
+.hero{
+  position:relative;
+  padding:160px 0 80px;
+  overflow:hidden;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:40px;
+  align-items:end;
+}
+.hero-left{position:relative;z-index:2}
+.hero-eyebrow{
+  display:flex;align-items:center;gap:14px;
+  margin-bottom:36px;
+}
+.hero-eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--terracotta)}
+.hero-eyebrow .line{flex:1;height:1px;background:var(--rule);max-width:80px}
+.hero-title{
+  font-size:clamp(72px,13vw,200px);
+  font-weight:300;
+  font-variation-settings:"opsz" 144;
+  margin-left:-6px;
+}
+.hero-title .line1{display:block;font-style:italic;font-weight:300;color:var(--aegean)}
+.hero-title .line2{
+  display:block;
+  font-weight:500;
+  color:var(--char);
+  margin-top:-.02em;
+  letter-spacing:-.04em;
+}
+.hero-title .amp{
+  font-style:italic;color:var(--terracotta);font-weight:300;
+  font-feature-settings:"swsh" 1;
+}
+.hero-sub{
+  margin-top:38px;
+  max-width:520px;
+  font-family:"Newsreader","Spectral",Georgia,serif;
+  font-size:20px;font-weight:300;line-height:1.45;
+  color:var(--char-soft);
+  font-variation-settings:"opsz" 36;
+}
+.hero-sub em{font-style:italic;color:var(--aegean)}
+
+.hero-meta{
+  margin-top:48px;
+  display:flex;align-items:center;gap:24px;flex-wrap:wrap;
+}
+.hero-meta .est{
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:11px;
+  letter-spacing:.22em;text-transform:uppercase;
+  color:var(--aegean);
+  display:flex;align-items:center;gap:10px;
+}
+.hero-meta .est .roman{color:var(--terracotta);font-size:13px;letter-spacing:.08em}
+.hero-meta .pipe{width:1px;height:18px;background:var(--rule)}
+.hero-meta .by{
+  font-family:"Newsreader","Spectral",Georgia,serif;font-style:italic;font-size:14px;color:var(--char-soft);
+}
+.hero-meta .by b{font-style:normal;color:var(--aegean);font-weight:500}
+
+/* Hero figure column */
+.hero-right{
+  position:relative;
+  align-self:stretch;
+}
+.hero-fig{
+  position:relative;
+  aspect-ratio:3/4;
+  background:var(--paper);
+  overflow:hidden;
+  transform:translateY(20px);
+}
+.hero-fig svg{position:absolute;inset:0;width:100%;height:100%}
+.hero-fig::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 50%,rgba(14,58,71,.18));
+  pointer-events:none;
+}
+.hero-caption{
+  position:absolute;
+  left:-12px;bottom:34px;
+  background:var(--terracotta);color:var(--marble);
+  padding:8px 14px;
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.22em;text-transform:uppercase;
+}
+.hero-roman-mark{
+  position:absolute;
+  top:24px;right:24px;
+  font-family:"Fraunces","Spectral",Georgia,serif;font-style:italic;
+  font-size:84px;font-weight:300;color:var(--marble);
+  mix-blend-mode:overlay;opacity:.85;
+  letter-spacing:-.02em;
+}
+
+.hero-scroll{
+  position:absolute;left:50%;bottom:28px;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--char-soft);
+  opacity:.7;
+}
+.hero-scroll .vrule{width:1px;height:36px;background:var(--char-soft);
+  animation:vpulse 2.4s var(--ease) infinite;transform-origin:top}
+@keyframes vpulse{
+  0%{transform:scaleY(.1);opacity:.2}
+  50%{transform:scaleY(1);opacity:.9}
+  100%{transform:scaleY(.1);opacity:.2;transform-origin:bottom}
+}
+
+@media (max-width:880px){
+  .hero{padding:140px 0 40px}
+  .hero-grid{grid-template-columns:1fr;gap:36px}
+  .hero-right{order:-1;max-width:340px}
+  .hero-title{font-size:clamp(64px,18vw,140px)}
+}
+
+/* ============================================================ STAT RIBBON */
+.stats{
+  background:var(--aegean);
+  color:var(--marble);
+  padding:36px 0;
+  margin-top:30px;
+  position:relative;
+}
+.stats::before,.stats::after{
+  content:"";position:absolute;left:0;right:0;height:1px;background:rgba(242,236,223,.18);
+}
+.stats::before{top:0} .stats::after{bottom:0}
+.stats .wrap{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:0;
+}
+.stat{
+  position:relative;
+  padding:8px 24px;
+  display:flex;flex-direction:column;gap:8px;
+}
+.stat:not(:last-child)::after{
+  content:"";position:absolute;right:0;top:14%;bottom:14%;width:1px;
+  background:rgba(242,236,223,.16);
+}
+.stat .label{
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(242,236,223,.6);
+}
+.stat .value{
+  font-family:"Fraunces","Spectral",Georgia,serif;
+  font-size:42px;font-weight:300;
+  letter-spacing:-.02em;
+  font-variation-settings:"opsz" 144;
+  line-height:1;
+}
+.stat .value .it{font-style:italic;color:var(--terracotta-soft)}
+.stat .sub{font-family:"Newsreader","Spectral",Georgia,serif;font-style:italic;font-size:13px;color:rgba(242,236,223,.7)}
+@media (max-width:880px){
+  .stats .wrap{grid-template-columns:repeat(2,1fr);gap:24px}
+  .stat:not(:last-child)::after{display:none}
+  .stat{padding:10px 0;border-bottom:1px solid rgba(242,236,223,.12)}
+}
+
+/* ============================================================ CHAPTER */
+.chapter{
+  display:flex;align-items:baseline;gap:18px;
+  margin-bottom:36px;
+}
+.chapter .num{
+  font-family:"Fraunces","Spectral",Georgia,serif;font-style:italic;font-weight:300;
+  font-size:32px;color:var(--terracotta);
+  letter-spacing:.02em;
+  font-variation-settings:"opsz" 144;
+}
+.chapter .label{
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:11.5px;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--aegean);
+}
+.chapter .rule{
+  flex:1;height:1px;background:var(--rule);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform 1.2s var(--ease);
+}
+.chapter.in .rule{transform:scaleX(1)}
+
+/* ============================================================ SECTIONS */
+.section{padding:120px 0;position:relative}
+.section--paper{background:var(--paper)}
+
+/* ----------------------------------------------------- I. The Setting */
+.setting-grid{
+  display:grid;
+  grid-template-columns:1.1fr 1fr;
+  gap:80px;
+  align-items:start;
+}
+.setting-quote{
+  font-family:"Fraunces","Spectral",Georgia,serif;
+  font-style:italic;font-weight:300;
+  font-size:clamp(36px,4.4vw,62px);
+  line-height:1.05;
+  letter-spacing:-.015em;
+  color:var(--aegean);
+  font-variation-settings:"opsz" 144;
+}
+.setting-quote em{
+  font-style:normal;
+  color:var(--terracotta);
+  font-weight:400;
+}
+.setting-quote .dash{color:var(--terracotta)}
+.setting-body{
+  font-size:18px;
+  line-height:1.7;
+  color:var(--char-soft);
+  max-width:460px;
+}
+.setting-body p + p{margin-top:1.2em}
+.setting-body .drop::first-letter{
+  font-family:"Fraunces","Spectral",Georgia,serif;font-style:italic;
+  font-size:5.2em;float:left;line-height:.85;
+  padding:8px 14px 0 0;
+  color:var(--aegean);font-weight:300;
+}
+.setting-meander{
+  display:block;
+  width:140px;height:14px;margin-bottom:28px;color:var(--terracotta);
+}
+@media (max-width:880px){
+  .setting-grid{grid-template-columns:1fr;gap:50px}
+}
+
+/* ----------------------------------------------------- II. The Course */
+.course-grid{
+  display:grid;
+  grid-template-columns:1fr 1.2fr;
+  gap:80px;
+  align-items:center;
+}
+.course-grid h2{
+  font-family:"Fraunces","Spectral",Georgia,serif;font-weight:300;
+  font-size:clamp(40px,5vw,72px);
+  line-height:.98;letter-spacing:-.02em;
+  font-variation-settings:"opsz" 144;
+  margin-bottom:28px;
+}
+.course-grid h2 em{font-style:italic;color:var(--terracotta)}
+.course-grid p{font-size:18px;line-height:1.7;color:var(--char-soft);max-width:520px}
+.course-grid p + p{margin-top:1.1em}
+.course-detail-list{
+  margin-top:36px;
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:18px 30px;
+  padding-top:28px;
+  border-top:1px solid var(--rule);
+}
+.course-detail-list dt{
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:10.5px;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--olive);
+  margin-bottom:4px;
+}
+.course-detail-list dd{
+  font-family:"Fraunces","Spectral",Georgia,serif;font-size:22px;font-weight:400;color:var(--aegean);
+  font-variation-settings:"opsz" 36;
+}
+.course-detail-list dd em{font-style:italic}
+
+.holediagram{
+  position:relative;
+  aspect-ratio:1/1.05;
+  background:var(--marble);
+  border:1px solid var(--rule);
+}
+.section--paper .holediagram{background:var(--paper)}
+.holediagram svg{position:absolute;inset:0;width:100%;height:100%}
+.holediagram .caption{
+  position:absolute;left:18px;bottom:14px;
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:10px;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--olive);
+}
+.holediagram .roman{
+  position:absolute;right:20px;top:14px;
+  font-family:"Fraunces","Spectral",Georgia,serif;font-style:italic;font-size:48px;
+  color:var(--terracotta);font-weight:300;
+  font-variation-settings:"opsz" 144;
+}
+@media (max-width:880px){
+  .course-grid{grid-template-columns:1fr;gap:50px}
+}
+
+/* ----------------------------------------------------- III. The Round (holes) */
+.round-intro{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:40px;
+  margin-bottom:48px;flex-wrap:wrap;
+}
+.round-intro h2{
+  font-family:"Fraunces","Spectral",Georgia,serif;font-weight:300;
+  font-size:clamp(40px,5vw,72px);
+  line-height:.98;letter-spacing:-.02em;
+  max-width:680px;
+  font-variation-settings:"opsz" 144;
+}
+.round-intro h2 em{font-style:italic;color:var(--aegean)}
+.round-intro .note{
+  font-family:"Newsreader","Spectral",Georgia,serif;font-style:italic;font-size:15px;
+  color:var(--char-soft);max-width:280px;
+  border-left:2px solid var(--terracotta);padding-left:14px;
+}
+
+.holes{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:0;
+  border-top:1px solid var(--rule);
+  border-left:1px solid var(--rule);
+}
+.hole{
+  aspect-ratio:1/1.05;
+  position:relative;
+  border-right:1px solid var(--rule);
+  border-bottom:1px solid var(--rule);
+  padding:18px 16px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  background:var(--marble);
+  transition:background .35s var(--ease), color .35s var(--ease);
+  overflow:hidden;
+}
+.section--paper .hole{background:var(--paper)}
+.hole .top{display:flex;justify-content:space-between;align-items:flex-start}
+.hole .num{
+  font-family:"Fraunces","Spectral",Georgia,serif;font-weight:300;font-style:italic;
+  font-size:36px;color:var(--aegean);line-height:1;
+  font-variation-settings:"opsz" 144;
+  transition:color .35s var(--ease);
+}
+.hole .par{
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.18em;
+  color:var(--char-soft);text-transform:uppercase;text-align:right;
+}
+.hole .par b{display:block;font-size:13px;color:var(--char);margin-top:2px;font-weight:500}
+.hole .yards{
+  font-family:"Fraunces","Spectral",Georgia,serif;font-weight:400;font-size:24px;
+  color:var(--char);line-height:1;
+  font-variation-settings:"opsz" 36;
+}
+.hole .yards span{font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:10px;color:var(--char-soft);margin-left:4px;letter-spacing:.14em;text-transform:uppercase}
+.hole .note{
+  position:absolute;left:0;right:0;bottom:0;
+  padding:14px 16px;
+  font-family:"Newsreader","Spectral",Georgia,serif;font-style:italic;font-size:13px;line-height:1.35;
+  color:var(--marble);background:var(--aegean);
+  transform:translateY(100%);transition:transform .4s var(--ease);
+}
+.hole:hover{background:var(--aegean)}
+.hole:hover .num{color:var(--terracotta-soft)}
+.hole:hover .par,.hole:hover .par b,.hole:hover .yards,.hole:hover .yards span{color:var(--marble)}
+.hole:hover .note{transform:translateY(0)}
+
+.hole.signature .num{color:var(--terracotta)}
+.hole.signature::after{
+  content:"";position:absolute;top:0;left:0;width:8px;height:8px;
+  background:var(--terracotta);
+}
+
+@media (max-width:1080px){ .holes{grid-template-columns:repeat(4,1fr)} }
+@media (max-width:640px){ .holes{grid-template-columns:repeat(2,1fr)} }
+
+.round-key{
+  display:flex;gap:28px;flex-wrap:wrap;
+  margin-top:32px;
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:11px;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--char-soft);
+}
+.round-key .swatch{display:inline-block;width:10px;height:10px;background:var(--terracotta);margin-right:8px;vertical-align:middle}
+
+/* ----------------------------------------------------- IV. Services */
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:0;
+  border-top:1px solid var(--rule);
+}
+.service{
+  padding:42px 28px 36px 0;
+  border-bottom:1px solid var(--rule);
+  position:relative;
+}
+.service:not(:last-child){border-right:1px solid var(--rule)}
+.service:not(:last-child){padding-right:28px}
+.service .roman{
+  font-family:"Fraunces","Spectral",Georgia,serif;font-style:italic;font-weight:300;
+  font-size:14px;color:var(--terracotta);
+  margin-bottom:18px;display:block;letter-spacing:.04em;
+}
+.service h3{
+  font-family:"Fraunces","Spectral",Georgia,serif;font-weight:400;
+  font-size:30px;line-height:1.05;
+  letter-spacing:-.01em;color:var(--char);
+  margin-bottom:16px;
+  font-variation-settings:"opsz" 36;
+}
+.service h3 em{font-style:italic;color:var(--aegean)}
+.service p{font-size:15.5px;line-height:1.6;color:var(--char-soft)}
+.service .ornament{
+  position:absolute;top:42px;right:22px;color:var(--olive);opacity:.45;
+}
+@media (max-width:980px){
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+  .service:nth-child(2n){border-right:0}
+  .service:not(:last-child){padding-right:28px}
+}
+@media (max-width:560px){
+  .services-grid{grid-template-columns:1fr}
+  .service{border-right:0!important;padding-right:0}
+}
+
+/* ----------------------------------------------------- V. Great Blue Dome */
+.dome{
+  background:var(--aegean);
+  color:var(--marble);
+  padding:160px 0 140px;
+  position:relative;
+  overflow:hidden;
+}
+.dome::before{
+  content:"";position:absolute;top:-40%;left:50%;transform:translateX(-50%);
+  width:140%;aspect-ratio:1/1;border-radius:50%;
+  background:radial-gradient(circle at 50% 60%, rgba(255,230,193,.08), transparent 55%);
+  pointer-events:none;
+}
+.dome .wrap{position:relative;z-index:2}
+.dome-eyebrow{
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--terracotta-soft);margin-bottom:24px;
+  display:flex;align-items:center;gap:14px;
+}
+.dome-eyebrow .line{width:60px;height:1px;background:var(--terracotta-soft)}
+.dome-quote{
+  font-family:"Fraunces","Spectral",Georgia,serif;font-weight:300;
+  font-size:clamp(46px,7.5vw,116px);
+  line-height:.96;letter-spacing:-.025em;
+  font-variation-settings:"opsz" 144;
+  max-width:1100px;
+  color:var(--marble);
+}
+.dome-quote em{font-style:italic;color:var(--terracotta-soft);font-weight:300}
+.dome-quote sup{
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;
+  font-size:13px;color:var(--terracotta-soft);
+  letter-spacing:.18em;vertical-align:42px;margin-left:8px;
+}
+
+.dome-meta{
+  margin-top:80px;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:40px;
+  padding-top:34px;
+  border-top:1px solid rgba(242,236,223,.18);
+}
+.dome-meta dt{
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(242,236,223,.55);margin-bottom:10px;
+}
+.dome-meta dd{
+  font-family:"Fraunces","Spectral",Georgia,serif;font-size:22px;font-weight:300;line-height:1.3;
+  color:var(--marble);
+  font-variation-settings:"opsz" 36;
+}
+.dome-meta dd em{font-style:italic;color:var(--terracotta-soft)}
+@media (max-width:780px){
+  .dome-meta{grid-template-columns:1fr;gap:24px}
+}
+
+/* ----------------------------------------------------- VI. Visit */
+.visit-grid{
+  display:grid;
+  grid-template-columns:1fr 1.2fr;
+  gap:80px;
+  align-items:start;
+}
+.visit-grid h2{
+  font-family:"Fraunces","Spectral",Georgia,serif;font-weight:300;
+  font-size:clamp(40px,5vw,72px);
+  line-height:.98;letter-spacing:-.02em;
+  margin-bottom:36px;
+  font-variation-settings:"opsz" 144;
+}
+.visit-grid h2 em{font-style:italic;color:var(--terracotta)}
+
+.visit-block{margin-bottom:38px}
+.visit-block .label{
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--olive);margin-bottom:10px;
+}
+.visit-block .body{
+  font-family:"Fraunces","Spectral",Georgia,serif;font-size:21px;font-weight:400;line-height:1.4;
+  color:var(--char);
+  font-variation-settings:"opsz" 36;
+}
+.visit-block .body em{font-style:italic;color:var(--aegean)}
+.visit-block .body a{border-bottom:1px solid var(--rule);transition:border-color .2s}
+.visit-block .body a:hover{border-color:var(--terracotta)}
+
+.map{
+  position:relative;
+  aspect-ratio:1/1;
+  background:var(--paper);
+  border:1px solid var(--rule);
+  overflow:hidden;
+}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map .map-label{
+  position:absolute;
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--char);background:var(--marble);padding:5px 9px;
+  border:1px solid var(--rule);
+  white-space:nowrap;
+}
+.map .pin{
+  width:12px;height:12px;border-radius:50%;background:var(--terracotta);
+  position:absolute;transform:translate(-50%,-50%);
+  box-shadow:0 0 0 4px rgba(184,85,46,.18);
+}
+.map .pin.afandou{animation:ping 2.2s var(--ease) infinite}
+@keyframes ping{
+  0%{box-shadow:0 0 0 0 rgba(184,85,46,.55)}
+  70%{box-shadow:0 0 0 18px rgba(184,85,46,0)}
+  100%{box-shadow:0 0 0 0 rgba(184,85,46,0)}
+}
+.map .legend{
+  position:absolute;left:18px;bottom:14px;
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--char-soft);
+}
+
+@media (max-width:880px){
+  .visit-grid{grid-template-columns:1fr;gap:40px}
+}
+
+/* ============================================================ CTA STRIP */
+.cta{
+  padding:80px 0;
+  border-top:1px solid var(--rule);
+  border-bottom:1px solid var(--rule);
+}
+.cta-row{
+  display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap;
+}
+.cta-row .lead{
+  font-family:"Fraunces","Spectral",Georgia,serif;font-weight:300;font-style:italic;
+  font-size:clamp(28px,3.4vw,42px);
+  line-height:1.05;letter-spacing:-.01em;color:var(--aegean);
+  max-width:680px;
+  font-variation-settings:"opsz" 144;
+}
+.cta-row .lead em{font-style:normal;color:var(--terracotta)}
+.cta-buttons{display:flex;gap:14px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:12px;
+  padding:16px 24px;
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  border:1px solid currentColor;
+  transition:background .25s var(--ease),color .25s var(--ease),transform .25s var(--ease);
+}
+.btn .arr{font-size:14px;letter-spacing:0;transition:transform .25s var(--ease)}
+.btn:hover .arr{transform:translateX(4px)}
+.btn-primary{background:var(--aegean);border-color:var(--aegean);color:var(--marble)}
+.btn-primary:hover{background:transparent;color:var(--aegean)}
+.btn-ghost{color:var(--char)}
+.btn-ghost:hover{background:var(--char);color:var(--marble)}
+
+/* ============================================================ FOOTER */
+.foot{
+  padding:80px 0 50px;
+  background:var(--paper);
+}
+.foot-grid{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr 1.3fr;
+  gap:40px;
+  align-items:start;
+  padding-bottom:50px;border-bottom:1px solid var(--rule);
+}
+.foot h4{
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--olive);margin-bottom:18px;font-weight:400;
+}
+.foot ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.foot ul a{
+  font-family:"Newsreader","Spectral",Georgia,serif;font-size:16px;color:var(--char);
+  border-bottom:1px solid transparent;
+  transition:border-color .25s;
+}
+.foot ul a:hover{border-color:var(--terracotta)}
+
+.foot-brand{
+  font-family:"Fraunces","Spectral",Georgia,serif;font-style:italic;font-weight:300;
+  font-size:56px;line-height:.95;letter-spacing:-.02em;color:var(--aegean);
+  font-variation-settings:"opsz" 144;
+}
+.foot-brand b{font-style:normal;font-weight:400;color:var(--char)}
+.foot-brand .est{
+  display:block;
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--terracotta);font-style:normal;margin-top:14px;
+}
+
+.news{
+  display:flex;border-bottom:1px solid var(--char);padding-bottom:10px;
+  align-items:center;gap:10px;
+}
+.news input{
+  flex:1;background:none;border:0;outline:0;
+  font-family:"Newsreader","Spectral",Georgia,serif;font-size:15px;color:var(--char);
+  padding:6px 0;
+}
+.news input::placeholder{color:var(--char-soft);font-style:italic}
+.news button{
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--terracotta);
+}
+.news button:hover{color:var(--aegean)}
+.foot-note{font-family:"Newsreader","Spectral",Georgia,serif;font-size:13px;color:var(--char-soft);font-style:italic;margin-top:12px}
+
+.colophon{
+  margin-top:30px;
+  display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--char-soft);
+}
+.colophon .left{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.colophon .left .dotsep{color:var(--terracotta)}
+
+@media (max-width:880px){
+  .foot-grid{grid-template-columns:1fr 1fr;gap:36px}
+}
+@media (max-width:560px){
+  .foot-grid{grid-template-columns:1fr}
+}
+
+/* ============================================================ REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important}
+  .reveal{opacity:1;transform:none}
+}
+
+/* ============================================================ MEMBERS LINK */
+.navlinks .members{
+  display:inline-flex;align-items:center;gap:8px;
+  color:var(--char-soft);
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:11.5px;
+  text-transform:uppercase;letter-spacing:.18em;
+  padding:6px 0;
+  position:relative;
+  transition:color .25s var(--ease);
+}
+.navlinks .members .key{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:18px;height:18px;border:1px solid currentColor;border-radius:50%;
+  font-size:9px;letter-spacing:0;line-height:1;
+}
+.navlinks .members:hover{color:var(--terracotta)}
+.navlinks .members::after{
+  content:"";position:absolute;left:0;bottom:0;height:1px;width:0;
+  background:var(--terracotta);transition:width .35s var(--ease);
+}
+.navlinks .members:hover::after{width:calc(100% - 28px)}
+@media (max-width:820px){
+  .navlinks .members{font-size:0;gap:0;padding:6px}
+  .navlinks .members .key{font-size:11px;width:24px;height:24px}
+}
+
+/* ============================================================ V. MEMBERSHIP */
+.member-intro{
+  display:grid;grid-template-columns:1.5fr 1fr;gap:60px;
+  align-items:end;margin-bottom:64px;
+}
+.member-h2{
+  font-family:"Fraunces","Spectral",Georgia,serif;font-weight:300;
+  font-size:clamp(36px,4.6vw,64px);
+  line-height:1.02;letter-spacing:-.02em;
+  font-variation-settings:"opsz" 144;
+  max-width:780px;
+}
+.member-h2 em{font-style:italic;color:var(--terracotta);font-weight:300}
+.member-lede{
+  font-family:"Newsreader","Spectral",Georgia,serif;font-size:17px;line-height:1.65;
+  color:var(--char-soft);max-width:380px;
+}
+@media (max-width:880px){
+  .member-intro{grid-template-columns:1fr;gap:28px;align-items:start}
+}
+
+.tiers{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+  border-top:1px solid var(--aegean);
+  border-bottom:1px solid var(--aegean);
+}
+.tier{
+  position:relative;
+  padding:48px 32px 38px;
+  border-right:1px solid var(--rule);
+  background:var(--marble);
+  display:flex;flex-direction:column;
+  min-height:560px;
+  transition:transform .35s var(--ease), background .35s var(--ease);
+}
+.tier:last-child{border-right:0}
+.tier-num{
+  font-family:"Fraunces","Spectral",Georgia,serif;font-style:italic;font-weight:300;
+  font-size:14px;color:var(--terracotta);letter-spacing:.04em;
+  margin-bottom:14px;display:block;
+  font-variation-settings:"opsz" 36;
+}
+.tier-name{
+  font-family:"Fraunces","Spectral",Georgia,serif;font-weight:400;
+  font-size:38px;line-height:1.0;letter-spacing:-.01em;
+  color:var(--char);margin-bottom:10px;
+  font-variation-settings:"opsz" 36;
+}
+.tier-tag{
+  font-family:"Newsreader","Spectral",Georgia,serif;font-style:italic;font-size:14.5px;
+  color:var(--char-soft);margin-bottom:28px;
+  padding-bottom:22px;border-bottom:1px solid var(--rule);
+}
+.tier-list{
+  list-style:none;display:flex;flex-direction:column;gap:13px;
+  flex:1;margin-bottom:26px;
+}
+.tier-list li{
+  font-family:"Newsreader","Spectral",Georgia,serif;font-size:15.5px;line-height:1.45;
+  color:var(--char);
+  position:relative;padding-left:22px;
+}
+.tier-list li::before{
+  content:"";position:absolute;left:0;top:.65em;
+  width:10px;height:1px;background:var(--terracotta);
+}
+.tier-price{
+  padding-top:22px;border-top:1px solid var(--rule);
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--char-soft);
+}
+.tier-price span{color:var(--terracotta)}
+.tier.featured{background:var(--aegean);color:var(--marble)}
+.tier.featured .tier-num{color:var(--terracotta-soft)}
+.tier.featured .tier-name{color:var(--marble);font-style:italic;font-weight:300}
+.tier.featured .tier-tag{color:rgba(242,236,223,.72);border-bottom-color:rgba(242,236,223,.18)}
+.tier.featured .tier-list li{color:rgba(242,236,223,.92)}
+.tier.featured .tier-list li::before{background:var(--terracotta-soft)}
+.tier.featured .tier-price{border-top-color:rgba(242,236,223,.18);color:rgba(242,236,223,.65)}
+.tier.featured .tier-price span{color:var(--terracotta-soft)}
+.tier-badge{
+  position:absolute;top:0;right:24px;transform:translateY(-50%);
+  background:var(--terracotta);color:var(--marble);
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.22em;
+  text-transform:uppercase;padding:6px 12px;
+}
+.tier:hover{transform:translateY(-3px)}
+
+@media (max-width:980px){
+  .tiers{grid-template-columns:1fr;border-bottom:0}
+  .tier{border-right:0;border-bottom:1px solid var(--rule);min-height:auto}
+  .tier:last-child{border-bottom:0}
+}
+
+.apply{
+  margin-top:64px;
+  display:grid;grid-template-columns:1fr 1fr;gap:60px;
+}
+.apply-h{
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--olive);margin-bottom:18px;font-weight:400;
+}
+.apply p{
+  font-family:"Newsreader","Spectral",Georgia,serif;font-size:16px;line-height:1.7;color:var(--char-soft);
+  max-width:480px;
+}
+.apply p + p{margin-top:1em}
+.apply-cta{
+  display:inline-flex;align-items:center;gap:10px;
+  margin-top:22px;
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--terracotta);border-bottom:1px solid var(--terracotta);padding-bottom:6px;
+  cursor:pointer;
+}
+.apply-cta .arr{transition:transform .25s var(--ease);font-size:13px}
+.apply-cta:hover .arr{transform:translateX(4px)}
+@media (max-width:880px){ .apply{grid-template-columns:1fr;gap:30px} }
+
+/* ============================================================ LOGIN MODAL */
+.modal{
+  position:fixed;inset:0;z-index:300;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;
+  transition:opacity .35s var(--ease);
+}
+.modal[hidden]{display:none}
+.modal.open{opacity:1;pointer-events:auto}
+.modal-back{
+  position:absolute;inset:0;
+  background:rgba(14,58,71,.55);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+}
+.modal-card{
+  position:relative;
+  width:min(500px,calc(100% - 36px));
+  background:var(--marble);
+  padding:54px 44px 32px;
+  transform:translateY(24px) scale(.985);
+  transition:transform .45s var(--ease);
+  box-shadow:0 30px 90px rgba(14,58,71,.28);
+}
+.modal.open .modal-card{transform:none}
+.modal-close{
+  position:absolute;top:12px;right:14px;
+  width:36px;height:36px;
+  font-family:"Fraunces","Spectral",Georgia,serif;font-size:32px;line-height:1;color:var(--char-soft);
+  transition:color .2s, transform .2s;
+}
+.modal-close:hover{color:var(--terracotta);transform:rotate(90deg)}
+.modal-eyebrow{
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--terracotta);margin-bottom:18px;
+  display:flex;align-items:center;gap:12px;
+}
+.modal-eyebrow::after{content:"";flex:1;height:1px;background:var(--rule);max-width:50px}
+.modal-title{
+  font-family:"Fraunces","Spectral",Georgia,serif;font-weight:300;
+  font-size:54px;line-height:.95;letter-spacing:-.02em;color:var(--char);
+  margin-bottom:14px;
+  font-variation-settings:"opsz" 144;
+}
+.modal-title em{font-style:italic;color:var(--aegean)}
+.modal-lede{
+  font-family:"Newsreader","Spectral",Georgia,serif;font-size:15.5px;line-height:1.55;
+  color:var(--char-soft);margin-bottom:32px;font-style:italic;
+  max-width:380px;
+}
+.modal-form label{display:block;margin-bottom:20px}
+.modal-form label > span{
+  display:block;
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--olive);margin-bottom:8px;
+}
+.modal-form input[type=text],.modal-form input[type=password]{
+  width:100%;background:none;border:0;border-bottom:1px solid var(--char);
+  outline:none;border-radius:0;
+  font-family:"Newsreader","Spectral",Georgia,serif;font-size:18px;color:var(--char);
+  padding:8px 0;
+  transition:border-color .25s var(--ease);
+}
+.modal-form input:focus{border-color:var(--terracotta)}
+.modal-row{display:flex;justify-content:space-between;align-items:center;margin:18px 0 26px;gap:14px;flex-wrap:wrap}
+.modal-row .remember{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--char-soft);cursor:pointer;
+}
+.modal-row .remember input{accent-color:var(--terracotta);width:14px;height:14px}
+.modal-row > a{
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--terracotta);border-bottom:1px solid var(--terracotta);padding-bottom:2px;
+}
+.modal-submit{width:100%;justify-content:center;padding:18px 24px}
+.modal-foot{
+  margin-top:24px;padding-top:22px;
+  border-top:1px solid var(--rule);
+  font-family:"Newsreader","Spectral",Georgia,serif;font-size:14px;color:var(--char-soft);font-style:italic;
+}
+.modal-foot a{border-bottom:1px solid var(--terracotta);color:var(--aegean);font-style:normal;font-weight:500}
+.modal-disclaimer{
+  margin-top:14px;
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--olive);opacity:.65;
+}
+@media (max-width:520px){
+  .modal-card{padding:44px 26px 26px}
+  .modal-title{font-size:42px}
+}
+
+/* ============================================================ PORTAL */
+.portal{
+  position:fixed;inset:0;z-index:400;
+  background:var(--marble);
+  overflow-y:auto;
+  opacity:0;pointer-events:none;
+  transition:opacity .5s var(--ease);
+}
+.portal[hidden]{display:none}
+.portal.open{opacity:1;pointer-events:auto}
+
+.portal-nav{
+  position:sticky;top:0;z-index:5;
+  background:color-mix(in srgb, var(--marble) 92%, transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--rule);
+}
+.portal-nav .wrap{
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  padding:18px 0;
+}
+.portal-brand{
+  font-family:"Fraunces","Spectral",Georgia,serif;font-weight:400;font-size:18px;letter-spacing:-.005em;
+  color:var(--aegean);
+}
+.portal-brand em{font-style:italic;color:var(--char-soft);font-weight:300}
+.portal-actions{display:flex;align-items:center;gap:18px}
+.portal-name{
+  font-family:"Newsreader","Spectral",Georgia,serif;font-style:italic;font-size:15px;color:var(--char);
+}
+.portal-pipe{width:1px;height:18px;background:var(--rule)}
+.portal-logout{
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--terracotta);border-bottom:1px solid var(--terracotta);padding-bottom:3px;
+  transition:color .2s,border-color .2s;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.portal-logout:hover{color:var(--aegean);border-color:var(--aegean)}
+@media (max-width:520px){
+  .portal-name{display:none} .portal-pipe{display:none}
+}
+
+.portal-main{padding:64px 0 80px}
+.portal-hero{margin-bottom:48px;max-width:1000px}
+.portal-kicker{
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--terracotta);margin-bottom:20px;
+  display:flex;align-items:center;gap:14px;
+}
+.portal-kicker::after{
+  content:"";flex:1;height:1px;background:var(--rule);max-width:80px;
+}
+.portal-title{
+  font-family:"Fraunces","Spectral",Georgia,serif;font-weight:300;
+  font-size:clamp(48px,7vw,96px);
+  line-height:.96;letter-spacing:-.02em;color:var(--char);
+  font-variation-settings:"opsz" 144;
+}
+.portal-title em{font-style:italic;color:var(--aegean);font-weight:300}
+.portal-sub{
+  margin-top:18px;max-width:600px;
+  font-family:"Newsreader","Spectral",Georgia,serif;font-size:18px;line-height:1.55;color:var(--char-soft);
+  font-style:italic;
+}
+
+.portal-stats{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border-top:1px solid var(--aegean);border-bottom:1px solid var(--rule);
+  margin-bottom:54px;
+}
+.pstat{
+  padding:26px 24px;
+  border-right:1px solid var(--rule);
+  display:flex;flex-direction:column;gap:6px;
+}
+.pstat:last-child{border-right:0}
+.pstat .label{
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--olive);
+}
+.pstat .value{
+  font-family:"Fraunces","Spectral",Georgia,serif;font-weight:300;font-size:48px;line-height:1;color:var(--aegean);
+  letter-spacing:-.02em;font-variation-settings:"opsz" 144;
+}
+.pstat .value .dec{font-size:.55em;color:var(--terracotta);font-style:italic}
+.pstat .sub{
+  font-family:"Newsreader","Spectral",Georgia,serif;font-style:italic;font-size:13px;color:var(--char-soft);
+}
+@media (max-width:780px){
+  .portal-stats{grid-template-columns:repeat(2,1fr)}
+  .pstat:nth-child(2n){border-right:0}
+  .pstat:nth-child(-n+2){border-bottom:1px solid var(--rule)}
+}
+
+.portal-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.card{
+  background:var(--paper);
+  padding:26px 26px 24px;
+  border:1px solid var(--rule);
+  display:flex;flex-direction:column;
+  min-height:300px;
+}
+.card-head{
+  display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+  margin-bottom:22px;padding-bottom:14px;border-bottom:1px solid var(--rule);
+}
+.card-h-label{
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--aegean);
+}
+.card-cta{
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--terracotta);cursor:pointer;
+}
+.card-cta:hover{color:var(--aegean)}
+
+/* tee card */
+.tee-date{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+.tee-day{
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--terracotta);
+}
+.tee-num{
+  font-family:"Fraunces","Spectral",Georgia,serif;font-weight:300;font-size:60px;line-height:1;letter-spacing:-.03em;color:var(--char);
+  font-variation-settings:"opsz" 144;
+}
+.tee-mon{
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--char-soft);
+}
+.tee-time{
+  font-family:"Fraunces","Spectral",Georgia,serif;font-style:italic;font-size:22px;color:var(--aegean);margin-bottom:8px;
+  font-variation-settings:"opsz" 36;
+}
+.tee-with{
+  font-family:"Newsreader","Spectral",Georgia,serif;font-size:15px;color:var(--char-soft);margin-bottom:18px;line-height:1.5;
+}
+.tee-with b{color:var(--char);font-weight:500}
+.tee-row{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
+.tee-btn{
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;
+  border:1px solid var(--rule);padding:8px 11px;color:var(--char);background:transparent;
+  transition:background .2s,color .2s,border-color .2s;
+}
+.tee-btn:hover{background:var(--aegean);color:var(--marble);border-color:var(--aegean)}
+
+/* rounds */
+.rounds{list-style:none;display:flex;flex-direction:column}
+.rounds li{
+  display:grid;grid-template-columns:auto 1fr auto;gap:14px;
+  padding:11px 0;
+  border-bottom:1px solid var(--rule-soft);
+  align-items:baseline;
+}
+.rounds li:last-child{border-bottom:0}
+.rounds .date{
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--char-soft);min-width:54px;
+}
+.rounds .fmt{
+  font-family:"Newsreader","Spectral",Georgia,serif;font-style:italic;font-size:15px;color:var(--char);
+}
+.rounds .score{
+  font-family:"Fraunces","Spectral",Georgia,serif;font-size:16px;color:var(--aegean);justify-self:end;
+  font-variation-settings:"opsz" 36;
+}
+.rounds .score.best{color:var(--terracotta);font-weight:500;font-style:italic}
+
+/* events */
+.events{list-style:none;display:flex;flex-direction:column}
+.events li{
+  display:grid;grid-template-columns:64px 1fr auto;gap:12px;
+  padding:13px 0;
+  border-bottom:1px solid var(--rule-soft);
+  align-items:baseline;
+}
+.events li:last-child{border-bottom:0}
+.ev-date{
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--terracotta);
+}
+.ev-name{
+  font-family:"Fraunces","Spectral",Georgia,serif;font-size:16px;color:var(--char);
+  font-variation-settings:"opsz" 36;
+}
+.ev-st{
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--char-soft);border:1px solid var(--rule);padding:3px 7px;
+}
+.ev-st.entered{color:var(--marble);background:var(--aegean);border-color:var(--aegean)}
+.ev-st.invite{color:var(--terracotta);border-color:var(--terracotta)}
+
+/* account */
+.acc-row{
+  display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+  padding:11px 0;
+  border-bottom:1px solid var(--rule-soft);
+}
+.acc-row:last-child{border-bottom:0}
+.acc-l{
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--olive);
+}
+.acc-v{
+  font-family:"Fraunces","Spectral",Georgia,serif;font-size:16px;color:var(--char);text-align:right;
+  font-variation-settings:"opsz" 36;
+}
+.acc-v em{font-style:italic;color:var(--terracotta);font-size:.85em;margin-left:4px}
+
+/* conditions */
+.cond{list-style:none;display:flex;flex-direction:column}
+.cond li{
+  display:grid;grid-template-columns:78px 1fr;gap:14px;
+  padding:9px 0;border-bottom:1px solid var(--rule-soft);
+  align-items:baseline;
+}
+.cond li:last-child{border-bottom:0}
+.cond li span:first-child{
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--olive);
+}
+.cond li span:last-child{
+  font-family:"Newsreader","Spectral",Georgia,serif;font-size:14.5px;color:var(--char);font-style:italic;
+}
+
+/* quick */
+.quick{list-style:none;display:flex;flex-direction:column}
+.quick li{padding:11px 0;border-bottom:1px solid var(--rule-soft)}
+.quick li:last-child{border-bottom:0}
+.quick a{
+  font-family:"Fraunces","Spectral",Georgia,serif;font-size:17px;color:var(--char);
+  display:flex;justify-content:space-between;align-items:baseline;
+  font-variation-settings:"opsz" 36;
+}
+.quick a::after{
+  content:"→";color:var(--terracotta);font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:13px;
+  transition:transform .25s var(--ease);
+}
+.quick a:hover{color:var(--aegean)}
+.quick a:hover::after{transform:translateX(4px)}
+
+.portal-foot{
+  margin-top:60px;padding-top:24px;
+  border-top:1px solid var(--rule);
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--char-soft);
+}
+
+@media (max-width:1080px){ .portal-grid{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:680px){ .portal-grid{grid-template-columns:1fr} }
+
+/* ============================================================ LANG SWITCHER */
+.lang{position:relative}
+.lang-toggle{
+  display:inline-flex;align-items:center;gap:7px;
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--char-soft);padding:6px 0;
+  transition:color .25s var(--ease);
+}
+.lang-toggle:hover{color:var(--aegean)}
+.lang-toggle .lang-chev{width:10px;height:6px;transition:transform .25s var(--ease)}
+.lang.open .lang-toggle .lang-chev{transform:rotate(180deg)}
+.lang.open .lang-toggle{color:var(--aegean)}
+.lang-menu{
+  position:absolute;top:calc(100% + 16px);right:0;
+  background:var(--marble);border:1px solid var(--rule);
+  list-style:none;padding:8px 0;
+  min-width:190px;z-index:10;
+  box-shadow:0 18px 50px rgba(14,58,71,.14);
+}
+.lang-menu[hidden]{display:none}
+.lang-menu li{
+  padding:9px 16px;
+  display:flex;align-items:baseline;gap:12px;
+  cursor:pointer;
+  transition:background .15s, color .15s;
+}
+.lang-menu li b{
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.2em;
+  color:var(--terracotta);font-weight:400;min-width:24px;
+}
+.lang-menu li .name{
+  font-family:"Newsreader","Spectral",Georgia,serif;font-style:italic;font-size:14.5px;color:var(--char);
+}
+.lang-menu li:hover{background:var(--paper)}
+.lang-menu li.active{background:var(--paper)}
+.lang-menu li.active b{color:var(--aegean);font-weight:500}
+@media (max-width:820px){
+  .lang-menu{right:auto;left:-12px;min-width:180px}
+}
+
+/* ============================================================ VIII. PATRONS */
+.patrons{padding:120px 0 110px;position:relative;background:var(--marble)}
+.patrons .patron-intro{
+  display:grid;grid-template-columns:1.4fr 1fr;gap:60px;
+  align-items:end;margin-bottom:72px;
+}
+.patrons .patron-h2{
+  font-family:"Fraunces","Spectral",Georgia,serif;font-weight:300;
+  font-size:clamp(36px,4.6vw,64px);
+  line-height:1.02;letter-spacing:-.02em;
+  font-variation-settings:"opsz" 144;max-width:780px;
+}
+.patrons .patron-h2 em{font-style:italic;color:var(--terracotta);font-weight:300}
+.patrons .patron-lede{
+  font-family:"Newsreader","Spectral",Georgia,serif;font-size:16.5px;line-height:1.65;
+  color:var(--char-soft);max-width:400px;
+}
+@media (max-width:880px){
+  .patrons .patron-intro{grid-template-columns:1fr;gap:30px;align-items:start}
+}
+
+.tier-block{margin-bottom:64px}
+.tier-block:last-of-type{margin-bottom:0}
+.tier-block-head{
+  display:flex;align-items:baseline;gap:18px;
+  margin-bottom:32px;
+  padding-bottom:12px;border-bottom:1px solid var(--rule);
+}
+.tier-block-head .roman{
+  font-family:"Fraunces","Spectral",Georgia,serif;font-style:italic;font-weight:300;font-size:18px;color:var(--terracotta);
+}
+.tier-block-head .lbl{
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--aegean);
+}
+.tier-block-head .ct{
+  margin-left:auto;
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--olive);
+}
+
+.partners{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+}
+.partner{
+  padding:36px 28px 32px 0;
+  border-right:1px solid var(--rule);
+  position:relative;
+}
+.partner:last-child{border-right:0;padding-right:0}
+.partner:not(:last-child){padding-right:28px}
+.partner .mark{
+  font-family:"Fraunces","Spectral",Georgia,serif;font-weight:400;font-style:italic;
+  font-size:clamp(28px,3vw,38px);line-height:1.02;letter-spacing:-.02em;
+  color:var(--char);margin-bottom:14px;
+  font-variation-settings:"opsz" 36;
+  display:block;
+}
+.partner .sub{
+  font-family:"Newsreader","Spectral",Georgia,serif;font-style:italic;font-size:14.5px;color:var(--char-soft);
+}
+.partner .estd{
+  position:absolute;top:36px;right:0;
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--terracotta);
+}
+.partner:not(:last-child) .estd{right:28px}
+
+.partners.tier2{grid-template-columns:repeat(4,1fr)}
+.partners.tier2 .partner .mark{font-size:clamp(22px,2.4vw,30px)}
+.partners.tier2 .partner{padding-top:28px;padding-bottom:24px}
+
+.suppliers{
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;
+  font-size:13.5px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--char);
+  line-height:2.4;
+  word-spacing:.4em;
+}
+.suppliers .sep{color:var(--terracotta);margin:0 .35em}
+
+@media (max-width:1080px){
+  .partners{grid-template-columns:repeat(2,1fr)}
+  .partners.tier2{grid-template-columns:repeat(2,1fr)}
+  .partner{border-right:0;border-bottom:1px solid var(--rule);padding-right:0!important}
+  .partner:nth-last-child(-n+2){border-bottom:0}
+  .partner .estd{right:0!important}
+}
+@media (max-width:560px){
+  .partners,.partners.tier2{grid-template-columns:1fr}
+  .partner{border-bottom:1px solid var(--rule)!important}
+  .partner:last-child{border-bottom:0!important}
+}
+
+.patron-aside{
+  margin-top:72px;padding-top:36px;border-top:1px solid var(--rule);
+  display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;
+}
+.patron-aside h4{
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--olive);margin-bottom:14px;font-weight:400;
+}
+.patron-aside p{
+  font-family:"Newsreader","Spectral",Georgia,serif;font-size:16px;line-height:1.65;color:var(--char-soft);
+  max-width:520px;
+}
+.patron-aside .cta{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:"DM Mono","JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--terracotta);border-bottom:1px solid var(--terracotta);padding-bottom:6px;
+  justify-self:end;
+}
+.patron-aside .cta .arr{transition:transform .25s var(--ease)}
+.patron-aside .cta:hover .arr{transform:translateX(4px)}
+@media (max-width:880px){
+  .patron-aside{grid-template-columns:1fr;gap:24px}
+  .patron-aside .cta{justify-self:start}
+}
+</style>
+</head>
+
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ============================================================ NAV -->
+<nav class="nav" id="nav" aria-label="Primary">
+  <div class="wrap">
+    <a href="#" class="brand">Afandou<sup>EST. 1973</sup></a>
+    <div class="navlinks">
+      <a href="#setting" data-i18n="nav.setting">Setting</a>
+      <a href="#course" data-i18n="nav.course">Course</a>
+      <a href="#round" data-i18n="nav.round">The Round</a>
+      <a href="#services" data-i18n="nav.services">Services</a>
+      <a href="#membership" data-i18n="nav.membership">Membership</a>
+      <a href="#patrons" data-i18n="nav.patrons">Patrons</a>
+      <a href="#visit" data-i18n="nav.visit">Visit</a>
+      <div class="lang" id="lang">
+        <button type="button" class="lang-toggle" onclick="toggleLang(event)" aria-haspopup="listbox" aria-expanded="false">
+          <span class="lang-code" id="langCode">EN</span>
+          <svg class="lang-chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>
+        </button>
+        <ul class="lang-menu" id="langMenu" role="listbox" hidden>
+          <li role="option" data-lang="en"><b>EN</b><span class="name">English</span></li>
+          <li role="option" data-lang="el"><b>EL</b><span class="name">Ελληνικά</span></li>
+          <li role="option" data-lang="de"><b>DE</b><span class="name">Deutsch</span></li>
+          <li role="option" data-lang="it"><b>IT</b><span class="name">Italiano</span></li>
+          <li role="option" data-lang="es"><b>ES</b><span class="name">Español</span></li>
+          <li role="option" data-lang="fr"><b>FR</b><span class="name">Français</span></li>
+        </ul>
+      </div>
+      <button type="button" class="members" onclick="openLogin()" aria-haspopup="dialog"><span data-i18n="nav.members">Members</span> <span class="key" aria-hidden="true">⌖</span></button>
+      <a href="#visit" class="book" data-i18n="nav.reserve">Reserve a Tee</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================================================ HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+
+      <div class="hero-left">
+        <div class="hero-eyebrow">
+          <span class="dot"></span>
+          <span class="smallcaps">Rodos Golf Club</span>
+          <span class="line"></span>
+          <span class="smallcaps" style="color:var(--terracotta)" data-i18n="hero.eyebrow_b">Eastern Shore, Rhodes</span>
+        </div>
+
+        <h1 class="display hero-title">
+          <span class="line1" data-i18n="hero.line1">Afandou</span>
+          <span class="line2" data-i18n="hero.line2">By the <span class="amp">Aegean</span></span>
+        </h1>
+
+        <p class="hero-sub" data-i18n="hero.sub">
+          An eighteen-hole championship course laid above <em>Afandou Bay</em>,
+          a short walk from the temple of Athena and twenty-two kilometres of
+          coastal road from the gates of Rhodes Town.
+        </p>
+
+        <div class="hero-meta">
+          <span class="est"><span class="roman">EST.</span> MCMLXXIII · 1973</span>
+          <span class="pipe"></span>
+          <span class="by" data-i18n="hero.by">Designed by <b>Donald Harradine</b></span>
+          <span class="pipe"></span>
+          <span class="by" data-i18n="hero.specs">Par <b>73</b> · <b>6,800</b> yds</span>
+        </div>
+      </div>
+
+      <figure class="hero-right">
+        <div class="hero-fig">
+          <!-- Editorial illustration: coastline + course -->
+          <svg viewBox="0 0 400 530" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0" stop-color="#F2ECDF"/>
+                <stop offset=".55" stop-color="#E8DFCD"/>
+                <stop offset="1" stop-color="#D6CBB5"/>
+              </linearGradient>
+              <linearGradient id="sea" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0" stop-color="#1F5260"/>
+                <stop offset="1" stop-color="#0E3A47"/>
+              </linearGradient>
+              <linearGradient id="grass" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0" stop-color="#A6A86A"/>
+                <stop offset="1" stop-color="#6E7242"/>
+              </linearGradient>
+            </defs>
+            <!-- Sky -->
+            <rect width="400" height="290" fill="url(#sky)"/>
+            <!-- Sun -->
+            <circle cx="305" cy="120" r="50" fill="#E6C49A" opacity=".55"/>
+            <circle cx="305" cy="120" r="32" fill="#D17A52" opacity=".55"/>
+            <!-- Distant hills -->
+            <path d="M0,230 L60,200 L120,225 L180,195 L250,220 L320,205 L400,220 L400,260 L0,260 Z" fill="#9A9E72" opacity=".55"/>
+            <path d="M0,250 L80,230 L150,255 L230,235 L300,255 L400,245 L400,290 L0,290 Z" fill="#7A7A4C" opacity=".7"/>
+            <!-- Sea band -->
+            <rect y="290" width="400" height="60" fill="url(#sea)"/>
+            <!-- Sea ripples -->
+            <g stroke="#F2ECDF" stroke-width=".7" opacity=".35" fill="none">
+              <path d="M0,302 Q30,300 60,303 T120,303 T180,303 T240,303 T300,303 T400,303"/>
+              <path d="M0,315 Q40,313 80,316 T160,316 T240,316 T320,316 T400,316"/>
+              <path d="M0,330 Q30,328 60,331 T120,331 T180,331 T260,331 T340,331 T400,331"/>
+            </g>
+            <!-- Coastline / foreground -->
+            <path d="M0,350 L400,340 L400,530 L0,530 Z" fill="url(#grass)"/>
+            <!-- Fairway path -->
+            <path d="M40,520 Q90,440 150,420 T280,360 Q330,340 380,330" stroke="#F2ECDF" stroke-width="18" fill="none" stroke-linecap="round" opacity=".45"/>
+            <path d="M40,520 Q90,440 150,420 T280,360 Q330,340 380,330" stroke="#C9B98D" stroke-width="14" fill="none" stroke-linecap="round" opacity=".7"/>
+            <!-- Green -->
+            <ellipse cx="320" cy="358" rx="32" ry="14" fill="#9FA160"/>
+            <ellipse cx="320" cy="358" rx="20" ry="8" fill="#6E7242"/>
+            <!-- Flag -->
+            <line x1="322" y1="358" x2="322" y2="318" stroke="#1B1A17" stroke-width="1.4"/>
+            <path d="M322,318 L342,322 L322,328 Z" fill="#B8552E"/>
+            <!-- Bunkers -->
+            <ellipse cx="200" cy="430" rx="16" ry="6" fill="#E8DFCD"/>
+            <ellipse cx="170" cy="470" rx="10" ry="4" fill="#E8DFCD"/>
+            <!-- Olive tree -->
+            <g transform="translate(70,470)">
+              <line x1="0" y1="0" x2="0" y2="-22" stroke="#3a3833" stroke-width="2"/>
+              <ellipse cx="0" cy="-30" rx="14" ry="11" fill="#7A7A4C"/>
+              <ellipse cx="-4" cy="-33" rx="9" ry="7" fill="#9FA160"/>
+            </g>
+            <g transform="translate(355,470)">
+              <line x1="0" y1="0" x2="0" y2="-18" stroke="#3a3833" stroke-width="2"/>
+              <ellipse cx="0" cy="-26" rx="11" ry="9" fill="#7A7A4C"/>
+            </g>
+            <!-- Column ruin silhouette on hill -->
+            <g transform="translate(245,238)" opacity=".75">
+              <rect x="0" y="0" width="3" height="14" fill="#3a3833"/>
+              <rect x="6" y="0" width="3" height="14" fill="#3a3833"/>
+              <rect x="12" y="0" width="3" height="14" fill="#3a3833"/>
+              <rect x="-2" y="-2" width="19" height="2.5" fill="#3a3833"/>
+            </g>
+          </svg>
+          <span class="hero-roman-mark">XVIII</span>
+        </div>
+        <figcaption class="hero-caption" data-i18n="hero.fig_caption">FIG. I — Afandou Bay, looking south</figcaption>
+      </figure>
+
+    </div>
+  </div>
+
+  <div class="hero-scroll" aria-hidden="true">
+    <span data-i18n="hero.scroll">Scroll</span>
+    <span class="vrule"></span>
+  </div>
+</header>
+
+<!-- ============================================================ STAT RIBBON -->
+<section class="stats" aria-label="At a glance">
+  <div class="wrap">
+    <div class="stat">
+      <span class="label" data-i18n="stats.par_l">Par</span>
+      <span class="value" data-count="73">73</span>
+      <span class="sub" data-i18n="stats.par_sub">championship</span>
+    </div>
+    <div class="stat">
+      <span class="label" data-i18n="stats.yds_l">Yardage</span>
+      <span class="value"><span data-count="6800">6,800</span></span>
+      <span class="sub" data-i18n="stats.yds_sub">from the tips</span>
+    </div>
+    <div class="stat">
+      <span class="label" data-i18n="stats.holes_l">Holes</span>
+      <span class="value" data-count="18">18</span>
+      <span class="sub" data-i18n="stats.holes_sub">one full round</span>
+    </div>
+    <div class="stat">
+      <span class="label" data-i18n="stats.opened_l">Opened</span>
+      <span class="value"><span class="it">19</span><span data-count="73">73</span></span>
+      <span class="sub" data-i18n="stats.opened_sub">May, by Donald Harradine</span>
+    </div>
+    <div class="stat">
+      <span class="label" data-i18n="stats.season_l">Season</span>
+      <span class="value" data-i18n="stats.season_v">All year</span>
+      <span class="sub" data-i18n="stats.season_sub">Mediterranean climate</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ I. SETTING -->
+<section class="section" id="setting">
+  <div class="wrap">
+    <div class="chapter">
+      <span class="num">I.</span>
+      <span class="label" data-i18n="ch.setting">The Setting</span>
+      <span class="rule"></span>
+    </div>
+
+    <div class="setting-grid">
+      <div>
+        <!-- Greek meander -->
+        <svg class="setting-meander" viewBox="0 0 140 14" aria-hidden="true">
+          <path d="M0,7 H6 V1 H12 V13 H4 V9 H10 V3 H14 V11 H8 M14,7 H22 V1 H28 V13 H20 V9 H26 V3 H30 V11 H24 M30,7 H38 V1 H44 V13 H36 V9 H42 V3 H46 V11 H40 M46,7 H54 V1 H60 V13 H52 V9 H58 V3 H62 V11 H56 M62,7 H70 V1 H76 V13 H68 V9 H74 V3 H78 V11 H72 M78,7 H86 V1 H92 V13 H84 V9 H90 V3 H94 V11 H88 M94,7 H102 V1 H108 V13 H100 V9 H106 V3 H110 V11 H104 M110,7 H118 V1 H124 V13 H116 V9 H122 V3 H126 V11 H120 M126,7 H140"
+                stroke="currentColor" stroke-width="1.6" fill="none"/>
+        </svg>
+        <p class="setting-quote" data-i18n="setting.quote">
+          <span class="dash">—</span> Above the long curve of <em>Afandou Bay</em>,
+          on the road to Lindos, the course runs east toward the
+          <em>temple of Athena</em> and the great blue dome of the Aegean.
+        </p>
+      </div>
+
+      <div class="setting-body">
+        <p class="drop" data-i18n="setting.body1">Twenty-two kilometres from Rhodes Town, the championship course at
+          Afandou occupies a generous coastal plain between the hills of the
+          interior and the rocky shoreline below. The course is open year-round
+          and its tactical layout is widely regarded as the most accomplished
+          piece of golf architecture in the Dodecanese.</p>
+        <p data-i18n="setting.body2">To the south, the silhouette of Lindos; to the north, the road back
+          toward Rhodes Town; and immediately beneath the eighth tee, the
+          coastline drops away to the sea.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ II. COURSE -->
+<section class="section section--paper" id="course">
+  <div class="wrap">
+    <div class="chapter">
+      <span class="num">II.</span>
+      <span class="label" data-i18n="ch.course">The Course</span>
+      <span class="rule"></span>
+    </div>
+
+    <div class="course-grid">
+      <div>
+        <h2 data-i18n="course.h2">Trees, fairways, <em>and greens</em> — laid with different grasses to stay green all year.</h2>
+        <p data-i18n="course.p1">
+          Donald Harradine, the Anglo-Swiss architect whose courses run from the
+          Ticino to the Algarve, opened Afandou in May 1973. The design uses a
+          carefully chosen blend of grass species so that fairway and green hold
+          their colour through every month of the Rhodian year.
+        </p>
+        <p data-i18n="course.p2">
+          The tactical features of the layout were drawn to <em>challenge good
+          scoring</em> — for amateurs and professionals alike — without ever
+          punishing the visiting golfer.
+        </p>
+
+        <dl class="course-detail-list">
+          <div><dt data-i18n="course.architect_l">Architect</dt><dd>Donald Harradine</dd></div>
+          <div><dt data-i18n="course.opened_l">Opened</dt><dd data-i18n="course.opened_v">May <em>1973</em></dd></div>
+          <div><dt data-i18n="course.config_l">Configuration</dt><dd data-i18n="course.config_v">One 18-hole loop</dd></div>
+          <div><dt data-i18n="course.length_l">Total length</dt><dd data-i18n="course.length_v">6,800 <em>yds</em></dd></div>
+          <div><dt data-i18n="course.standard_l">Standard</dt><dd data-i18n="course.standard_v">Championship</dd></div>
+          <div><dt data-i18n="course.condition_l">Condition</dt><dd data-i18n="course.condition_v">Open year-round</dd></div>
+        </dl>
+      </div>
+
+      <div class="holediagram">
+        <svg viewBox="0 0 400 420" aria-hidden="true">
+          <!-- background hatch -->
+          <defs>
+            <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="6" stroke="#7A7A4C" stroke-width=".5" opacity=".25"/>
+            </pattern>
+          </defs>
+          <!-- Rough -->
+          <rect width="400" height="420" fill="url(#hatch)"/>
+          <!-- Tee box -->
+          <rect x="60" y="360" width="40" height="14" fill="#0E3A47"/>
+          <text x="80" y="392" text-anchor="middle" font-family="DM Mono" font-size="9" letter-spacing="2" fill="#0E3A47">TEE</text>
+          <!-- Fairway -->
+          <path d="M80,358 Q140,300 130,220 Q120,140 220,110 Q300,90 330,75"
+                stroke="#E8DFCD" stroke-width="62" fill="none" stroke-linecap="round"/>
+          <path d="M80,358 Q140,300 130,220 Q120,140 220,110 Q300,90 330,75"
+                stroke="#C9B98D" stroke-width="54" fill="none" stroke-linecap="round" opacity=".7"/>
+          <!-- Bunkers -->
+          <ellipse cx="160" cy="260" rx="16" ry="9" fill="#F2ECDF" stroke="#0E3A47" stroke-width=".6"/>
+          <ellipse cx="200" cy="170" rx="12" ry="7" fill="#F2ECDF" stroke="#0E3A47" stroke-width=".6"/>
+          <ellipse cx="290" cy="105" rx="14" ry="8" fill="#F2ECDF" stroke="#0E3A47" stroke-width=".6"/>
+          <!-- Water hazard -->
+          <path d="M50,200 Q70,180 90,200 Q100,220 80,240 Q60,250 50,230 Z" fill="#1F5260" opacity=".85"/>
+          <text x="68" y="225" text-anchor="middle" font-family="DM Mono" font-size="8" letter-spacing="1.5" fill="#F2ECDF">POND</text>
+          <!-- Green -->
+          <ellipse cx="332" cy="74" rx="34" ry="20" fill="#7A7A4C"/>
+          <ellipse cx="332" cy="74" rx="22" ry="12" fill="#9FA160"/>
+          <!-- Flag -->
+          <line x1="332" y1="74" x2="332" y2="38" stroke="#0E3A47" stroke-width="1.4"/>
+          <path d="M332,38 L354,42 L332,48 Z" fill="#B8552E"/>
+          <!-- distances -->
+          <g font-family="DM Mono" font-size="9" fill="#0E3A47" letter-spacing="1.5">
+            <text x="180" y="332">120Y</text>
+            <text x="150" y="200">240Y</text>
+            <text x="260" y="135">340Y</text>
+          </g>
+          <!-- Cross-hatch corner ornament -->
+          <g stroke="#B8552E" stroke-width=".8" fill="none">
+            <path d="M14,14 L34,14 M14,14 L14,34"/>
+            <path d="M386,406 L366,406 M386,406 L386,386"/>
+          </g>
+        </svg>
+        <span class="caption" data-i18n="course.diagram_caption">Indicative layout — par 4, dogleg right</span>
+        <span class="roman">IX</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ III. THE ROUND -->
+<section class="section" id="round">
+  <div class="wrap">
+    <div class="chapter">
+      <span class="num">III.</span>
+      <span class="label" data-i18n="ch.round">The Round</span>
+      <span class="rule"></span>
+    </div>
+
+    <div class="round-intro">
+      <h2 data-i18n="round.h2">Eighteen holes, <em>two loops of nine</em>, returning to the clubhouse beneath the olives.</h2>
+      <p class="note" data-i18n="round.note">Signature holes are highlighted in terracotta. A full yardage card is available at the pro shop.</p>
+    </div>
+
+    <div class="holes" role="list">
+      <!-- 18 holes -->
+    </div>
+
+    <div class="round-key">
+      <span><span class="swatch"></span><span data-i18n="round.key_sig">Signature hole</span></span>
+      <span data-i18n="round.key_hover">Hover any tile for a note</span>
+      <span data-i18n="round.key_yards">Yardages indicative, from the white tees</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ IV. SERVICES -->
+<section class="section section--paper" id="services">
+  <div class="wrap">
+    <div class="chapter">
+      <span class="num">IV.</span>
+      <span class="label" data-i18n="ch.services">Services</span>
+      <span class="rule"></span>
+    </div>
+
+    <div class="services-grid">
+
+      <article class="service">
+        <span class="roman">i.</span>
+        <h3 data-i18n="svc.caddy_h">Caddy <em>service</em></h3>
+        <p data-i18n="svc.caddy_p">Experienced caddies from the village, with intimate knowledge of every line, lay-up and prevailing breeze across the property.</p>
+      </article>
+
+      <article class="service">
+        <span class="roman">ii.</span>
+        <h3 data-i18n="svc.carts_h">Carts <em>&amp; trolleys</em></h3>
+        <p data-i18n="svc.carts_p">Electric carts and hand trolleys available at moderate hire from the pro shop. Reserve in advance for high season.</p>
+      </article>
+
+      <article class="service">
+        <span class="roman">iii.</span>
+        <h3 data-i18n="svc.clubs_h">Clubs <em>&amp; balls</em></h3>
+        <p data-i18n="svc.clubs_p">A full complement of rental clubs in men's and ladies' fittings, with practice balls available for the range below the clubhouse.</p>
+      </article>
+
+      <article class="service">
+        <span class="roman">iv.</span>
+        <h3 data-i18n="svc.tuition_h">Tuition</h3>
+        <p data-i18n="svc.tuition_p">Private and group instruction with the club's resident professional, including short-game clinics and on-course playing lessons.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ V. MEMBERSHIP -->
+<section class="section" id="membership">
+  <div class="wrap">
+    <div class="chapter">
+      <span class="num">V.</span>
+      <span class="label" data-i18n="ch.membership">Membership</span>
+      <span class="rule"></span>
+    </div>
+
+    <div class="member-intro">
+      <h2 class="member-h2" data-i18n="mem.h2">A small association of <em>resident &amp; visiting players</em>, bound to the Bay by a long quiet love of the game.</h2>
+      <p class="member-lede" data-i18n="mem.lede">Three tiers, each with its own privileges and obligations. New applications are reviewed by the club secretary and considered at the seasonal members' meeting in February and September.</p>
+    </div>
+
+    <div class="tiers">
+      <article class="tier">
+        <span class="tier-num">I.</span>
+        <h3 class="tier-name" data-i18n="mem.t1_name">The Visiting Card</h3>
+        <p class="tier-tag" data-i18n="mem.t1_tag">Annual visitor's passport</p>
+        <ul class="tier-list">
+          <li data-i18n="mem.t1_l1">Twelve rounds per calendar year</li>
+          <li data-i18n="mem.t1_l2">Advance booking up to fourteen days</li>
+          <li data-i18n="mem.t1_l3">Members' rates on instruction &amp; hire</li>
+          <li data-i18n="mem.t1_l4">One guest per round at member price</li>
+          <li data-i18n="mem.t1_l5">Use of clubhouse &amp; locker on the day</li>
+        </ul>
+        <div class="tier-price"><span data-i18n="mem.t1_price">On enquiry</span></div>
+      </article>
+
+      <article class="tier featured">
+        <span class="tier-num">II.</span>
+        <h3 class="tier-name" data-i18n="mem.t2_name">Resident</h3>
+        <p class="tier-tag" data-i18n="mem.t2_tag">Annual full membership</p>
+        <ul class="tier-list">
+          <li data-i18n="mem.t2_l1">Unlimited play, every day of the year</li>
+          <li data-i18n="mem.t2_l2">Named locker at the clubhouse</li>
+          <li data-i18n="mem.t2_l3">Four monthly guest passes</li>
+          <li data-i18n="mem.t2_l4">Handicap administration &amp; events</li>
+          <li data-i18n="mem.t2_l5">Members' lounge, dining &amp; terrace</li>
+          <li data-i18n="mem.t2_l6">Priority on competition entries</li>
+        </ul>
+        <div class="tier-price"><span data-i18n="mem.t2_price">On enquiry</span></div>
+        <div class="tier-badge" data-i18n="mem.t2_badge">Most chosen</div>
+      </article>
+
+      <article class="tier">
+        <span class="tier-num">III.</span>
+        <h3 class="tier-name" data-i18n="mem.t3_name">Anchor</h3>
+        <p class="tier-tag" data-i18n="mem.t3_tag">Five-year founding membership</p>
+        <ul class="tier-list">
+          <li data-i18n="mem.t3_l1">All Resident privileges, for five years</li>
+          <li data-i18n="mem.t3_l2">Reciprocal play across the Mediterranean network</li>
+          <li data-i18n="mem.t3_l3">Named storage at the pavilion</li>
+          <li data-i18n="mem.t3_l4">A seat at the founders' table</li>
+          <li data-i18n="mem.t3_l5">Annual prospectus &amp; handbook</li>
+          <li data-i18n="mem.t3_l6">Two transferable guest cards each year</li>
+        </ul>
+        <div class="tier-price"><span data-i18n="mem.t3_price">By invitation</span></div>
+      </article>
+    </div>
+
+    <div class="apply">
+      <div class="apply-left">
+        <h4 class="apply-h" data-i18n="mem.apply_h_left">How to apply</h4>
+        <p data-i18n="mem.apply_p1">Resident &amp; Anchor applications require evidence of regular play and a current handicap, along with a proposer and seconder from the existing membership. A short conversation with the club secretary follows, and applications are reviewed at the seasonal meeting.</p>
+        <p data-i18n="mem.apply_p2">The Visiting Card is open to all golfers in good standing and is issued by return.</p>
+      </div>
+      <div class="apply-right">
+        <h4 class="apply-h" data-i18n="mem.apply_h_right">Reciprocal access</h4>
+        <p data-i18n="mem.apply_p3">Anchor members enjoy reciprocal arrangements with a curated network of clubs across the eastern Mediterranean — Greece, Cyprus, the Adriatic coast and the Algarve. The current schedule and contacts are kept in the members' handbook and updated each February.</p>
+        <a href="#" class="apply-cta" onclick="event.preventDefault();openLogin()"><span data-i18n="mem.apply_cta">Request the prospectus</span> <span class="arr">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ VI. DOME -->
+<section class="dome" aria-label="On the climate">
+  <div class="wrap">
+    <p class="dome-eyebrow"><span class="line"></span>VI. <span data-i18n="ch.dome">The Great Blue Dome</span></p>
+    <p class="dome-quote" data-i18n="dome.quote">
+      The great blue dome <em>of the Aegean</em>
+      arches over the course from the first tee to the eighteenth green —
+      <em>vibrant</em> in spring, warm through summer, mild and bright in winter.<sup>*</sup>
+    </p>
+
+    <dl class="dome-meta">
+      <div>
+        <dt data-i18n="dome.spring_l">Spring · Mar–May</dt>
+        <dd data-i18n="dome.spring_v">Wildflowers along the rough; the fairways are at their <em>greenest</em>.</dd>
+      </div>
+      <div>
+        <dt data-i18n="dome.summer_l">Summer · Jun–Sep</dt>
+        <dd data-i18n="dome.summer_v">Dry, bright, breeze off the sea; tee from <em>early morning</em>.</dd>
+      </div>
+      <div>
+        <dt data-i18n="dome.winter_l">Winter · Dec–Feb</dt>
+        <dd data-i18n="dome.winter_v">Mid-50s to mid-60s °F. <em>Quiet</em>, with the course to yourself.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<!-- ============================================================ VI. VISIT -->
+<section class="section" id="visit">
+  <div class="wrap">
+    <div class="chapter">
+      <span class="num">VII.</span>
+      <span class="label" data-i18n="ch.visit">Visit</span>
+      <span class="rule"></span>
+    </div>
+
+    <div class="visit-grid">
+      <div>
+        <h2 data-i18n="visit.h2">The course is <em>twenty-two kilometres</em> from the gates of Rhodes Town.</h2>
+
+        <div class="visit-block">
+          <div class="label" data-i18n="visit.addr_l">Address</div>
+          <div class="body" data-i18n="visit.addr_v">Afandou Golf Course<br/>85103 Rodos, Greece</div>
+        </div>
+
+        <div class="visit-block">
+          <div class="label" data-i18n="visit.contact_l">Telephone &amp; Email</div>
+          <div class="body">
+            <a href="tel:+302241051255">+30 22410 51255</a><br/>
+            <a href="mailto:info@rodosgolfclub.com">info@rodosgolfclub.com</a>
+          </div>
+        </div>
+
+        <div class="visit-block">
+          <div class="label" data-i18n="visit.byroad_l">By road from</div>
+          <div class="body" data-i18n="visit.byroad_v">
+            Rhodes Town <em>— 22 km</em><br/>
+            Diagoras Airport <em>— 30 km</em><br/>
+            Lindos <em>— 28 km</em>
+          </div>
+        </div>
+
+        <div class="visit-block">
+          <div class="label" data-i18n="visit.byair_l">By air</div>
+          <div class="body" data-i18n="visit.byair_v">Daily flights to Rhodes from Athens via Aegean. Seasonal European charters direct to Diagoras.</div>
+        </div>
+      </div>
+
+      <div class="map" aria-label="Map of Rhodes">
+        <svg viewBox="0 0 400 400" aria-hidden="true">
+          <!-- island outline -->
+          <path d="M120,40 Q200,30 240,60 Q300,70 320,110 Q340,160 330,210 Q330,280 280,330 Q230,370 180,355 Q120,340 100,290 Q60,240 70,180 Q80,110 120,40 Z"
+                fill="#F2ECDF" stroke="#0E3A47" stroke-width="1.2"/>
+          <!-- shoreline -->
+          <path d="M120,40 Q200,30 240,60 Q300,70 320,110 Q340,160 330,210 Q330,280 280,330 Q230,370 180,355 Q120,340 100,290 Q60,240 70,180 Q80,110 120,40 Z"
+                fill="none" stroke="#1F5260" stroke-width=".5" stroke-dasharray="2 3" transform="scale(1.04) translate(-8,-8)" opacity=".5"/>
+          <!-- mountain ridge -->
+          <path d="M150,140 L180,110 L210,150 L240,120 L270,160" stroke="#7A7A4C" stroke-width="1" fill="none"/>
+          <text x="220" y="100" font-family="DM Mono" font-size="8" letter-spacing="1.5" fill="#7A7A4C">ATTAVIROS</text>
+          <!-- route from Rhodes Town to Afandou to Lindos -->
+          <path d="M150,75 Q200,115 250,170 Q285,230 250,310" stroke="#B8552E" stroke-width="1.4" fill="none" stroke-dasharray="4 4"/>
+          <!-- pins -->
+          <span></span>
+        </svg>
+        <!-- Pins as DOM for animation -->
+        <div class="pin" style="left:38%;top:19%"></div>
+        <div class="map-label" style="left:42%;top:14%" data-i18n="visit.rhodes_town">Rhodes Town</div>
+
+        <div class="pin afandou" style="left:62%;top:42%;background:var(--terracotta);width:14px;height:14px"></div>
+        <div class="map-label" style="left:66%;top:38%;border-color:var(--terracotta);color:var(--terracotta)" data-i18n="visit.afandou">Afandou ●</div>
+
+        <div class="pin" style="left:62%;top:78%"></div>
+        <div class="map-label" style="left:50%;top:82%" data-i18n="visit.lindos">Lindos</div>
+
+        <div class="legend" data-i18n="visit.map_legend">Rhodes — eastern coast · scale approx.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ VIII. PATRONS -->
+<section class="patrons" id="patrons">
+  <div class="wrap">
+    <div class="chapter">
+      <span class="num">VIII.</span>
+      <span class="label" data-i18n="ch.patrons">Patrons</span>
+      <span class="rule"></span>
+    </div>
+
+    <div class="patron-intro">
+      <h2 class="patron-h2" data-i18n="pat.h2">Friends of the bay — <em>a small constellation</em> of houses who keep the course as it is, and as it always was.</h2>
+      <p class="patron-lede" data-i18n="pat.lede">The club is supported by a careful list of principal partners, patrons and suppliers — a long-form association with houses who share its sense of place, season and craft.</p>
+    </div>
+
+    <div class="tier-block">
+      <div class="tier-block-head">
+        <span class="roman">i.</span>
+        <span class="lbl" data-i18n="pat.tier1_label">Principal partners</span>
+        <span class="ct">III</span>
+      </div>
+      <div class="partners">
+        <article class="partner">
+          <span class="estd">EST. 1898</span>
+          <span class="mark">Kastropol &amp; Sons</span>
+          <span class="sub" data-i18n="pat.p1_sub">Distillers, Athens since 1898</span>
+        </article>
+        <article class="partner">
+          <span class="estd">DRAMA</span>
+          <span class="mark">Domaine Phaethon</span>
+          <span class="sub" data-i18n="pat.p2_sub">Wines of Drama</span>
+        </article>
+        <article class="partner">
+          <span class="estd">GENEVA</span>
+          <span class="mark">Heliodore Genève</span>
+          <span class="sub" data-i18n="pat.p3_sub">Timepieces &amp; instruments</span>
+        </article>
+      </div>
+    </div>
+
+    <div class="tier-block">
+      <div class="tier-block-head">
+        <span class="roman">ii.</span>
+        <span class="lbl" data-i18n="pat.tier2_label">Patrons</span>
+        <span class="ct">IV</span>
+      </div>
+      <div class="partners tier2">
+        <article class="partner">
+          <span class="mark">Elaia Olives</span>
+          <span class="sub" data-i18n="pat.p4_sub">Cold-pressed, Lindos</span>
+        </article>
+        <article class="partner">
+          <span class="mark">Casa Olea</span>
+          <span class="sub" data-i18n="pat.p5_sub">Hotels of the islands</span>
+        </article>
+        <article class="partner">
+          <span class="mark">Thalassa Sails</span>
+          <span class="sub" data-i18n="pat.p6_sub">Yacht riggers since 1962</span>
+        </article>
+        <article class="partner">
+          <span class="mark">École du Fairway</span>
+          <span class="sub" data-i18n="pat.p7_sub">Golf academies</span>
+        </article>
+      </div>
+    </div>
+
+    <div class="tier-block">
+      <div class="tier-block-head">
+        <span class="roman">iii.</span>
+        <span class="lbl" data-i18n="pat.tier3_label">Suppliers</span>
+        <span class="ct">VI</span>
+      </div>
+      <p class="suppliers">
+        Hellas Paper <span class="sep">·</span>
+        Meridian Ground Coffee <span class="sep">·</span>
+        Lavrion Table Salt <span class="sep">·</span>
+        Orbis Linens <span class="sep">·</span>
+        Korydallos Brewery <span class="sep">·</span>
+        Delos Granite
+      </p>
+    </div>
+
+    <div class="patron-aside">
+      <div>
+        <h4 data-i18n="pat.aside_h">Becoming a partner</h4>
+        <p data-i18n="pat.aside_p">Partnership enquiries are handled by the club secretary. We collaborate with a small number of houses each season, on terms that respect the property and the privacy of our members.</p>
+      </div>
+      <a href="mailto:secretary@rodosgolfclub.com" class="cta"><span data-i18n="pat.aside_cta">Write to the secretary</span> <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ CTA -->
+<section class="cta">
+  <div class="wrap">
+    <div class="cta-row">
+      <p class="lead" data-i18n="cta.lead">Tee times from <em>sunrise</em>. Fees, equipment hire and instruction <em>on enquiry</em>.</p>
+      <div class="cta-buttons">
+        <a href="mailto:info@rodosgolfclub.com" class="btn btn-primary"><span data-i18n="cta.btn_reserve">Reserve a tee</span> <span class="arr">→</span></a>
+        <a href="tel:+302241051255" class="btn btn-ghost"><span data-i18n="cta.btn_call">Call the pro shop</span> <span class="arr">↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ FOOTER -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <b>Afandou</b><br/><em data-i18n="foot.brand_em">by the Aegean.</em>
+        <span class="est">Rodos Golf Club · Est. MCMLXXIII</span>
+      </div>
+
+      <div>
+        <h4 data-i18n="foot.h_course">Course</h4>
+        <ul>
+          <li><a href="#setting" data-i18n="ch.setting">The Setting</a></li>
+          <li><a href="#course" data-i18n="ch.course">The Course</a></li>
+          <li><a href="#round" data-i18n="ch.round">The Round</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 data-i18n="foot.h_visit">Visit</h4>
+        <ul>
+          <li><a href="#services" data-i18n="ch.services">Services</a></li>
+          <li><a href="#patrons" data-i18n="ch.patrons">Patrons</a></li>
+          <li><a href="#visit" data-i18n="foot.find_us">Find us</a></li>
+          <li><a href="mailto:info@rodosgolfclub.com" data-i18n="foot.l_reserve">Reserve</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 data-i18n="foot.h_letters">Letters from the bay</h4>
+        <form class="news" onsubmit="event.preventDefault();this.querySelector('button').textContent = (window.T && T[currentLang] && T[currentLang]['foot.news_thanks']) || 'Thank you ✓'">
+          <input type="email" required aria-label="Email" data-i18n-placeholder="foot.news_placeholder" placeholder="Your email address" />
+          <button type="submit" data-i18n="foot.news_button">Subscribe →</button>
+        </form>
+        <p class="foot-note" data-i18n="foot.news_note">Seasonal notes, weather, and a few words from the pro shop. Four times a year.</p>
+      </div>
+    </div>
+
+    <div class="colophon">
+      <div class="left">
+        <span>© <span id="yr"></span> Rodos Golf Club</span>
+        <span class="dotsep">·</span>
+        <span>Afandou · 85103 Rodos · Greece</span>
+      </div>
+      <div data-i18n="foot.credit">Designed at sea level · Set in Fraunces, Newsreader &amp; DM Mono</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================ MEMBER LOGIN MODAL -->
+<div class="modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle" hidden>
+  <div class="modal-back" onclick="closeLogin()" aria-hidden="true"></div>
+  <div class="modal-card">
+    <button class="modal-close" type="button" onclick="closeLogin()" aria-label="Close">×</button>
+    <p class="modal-eyebrow" data-i18n="modal.eyebrow">Members' Pavilion · Restricted</p>
+    <h2 id="loginTitle" class="modal-title" data-i18n="modal.title">
+      <em>Welcome</em> back.
+    </h2>
+    <p class="modal-lede" data-i18n="modal.lede">Members may sign in to view tee times, recent rounds, statements and seasonal competitions.</p>
+
+    <form class="modal-form" onsubmit="event.preventDefault();handleLogin(this)">
+      <label>
+        <span data-i18n="modal.email_l">Member email or number</span>
+        <input type="text" name="email" autocomplete="email" required />
+      </label>
+      <label>
+        <span data-i18n="modal.pass_l">Password</span>
+        <input type="password" name="password" autocomplete="current-password" required />
+      </label>
+
+      <div class="modal-row">
+        <label class="remember"><input type="checkbox" checked /> <span data-i18n="modal.remember">Remember this device</span></label>
+        <a href="#" onclick="event.preventDefault()" data-i18n="modal.forgot">Forgot?</a>
+      </div>
+
+      <button type="submit" class="btn btn-primary modal-submit"><span data-i18n="modal.submit">Enter the pavilion</span> <span class="arr">→</span></button>
+    </form>
+
+    <div class="modal-foot" data-i18n="modal.foot">
+      Not yet a member? <a href="#membership" onclick="closeLogin()">Read about joining</a>.
+    </div>
+    <p class="modal-disclaimer" data-i18n="modal.disclaimer">Demonstration only — any credentials open the members' area.</p>
+  </div>
+</div>
+
+<!-- ============================================================ MEMBER PORTAL -->
+<div class="portal" id="portal" role="dialog" aria-modal="true" aria-labelledby="portalTitle" hidden>
+  <header class="portal-nav">
+    <div class="wrap">
+      <span class="portal-brand">Afandou <em data-i18n="portal.brand_em">· Members' Pavilion</em></span>
+      <div class="portal-actions">
+        <span class="portal-name" id="portalName">Konstantinos M.</span>
+        <span class="portal-pipe" aria-hidden="true"></span>
+        <button type="button" class="portal-logout" onclick="logout()"><span data-i18n="portal.signout">Sign out</span> <span aria-hidden="true">↗</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="portal-main">
+    <div class="wrap">
+
+      <div class="portal-hero">
+        <p class="portal-kicker" data-i18n="portal.kicker">Καλημέρα · Good morning</p>
+        <h1 class="portal-title" id="portalTitle">
+          Welcome back, <em><span id="portalFirst">Konstantinos</span></em>.
+        </h1>
+        <p class="portal-sub" data-i18n="portal.sub">The course is open. South-easterly twelve knots, twenty-four degrees. The greens were cut at dawn; the eighth pin is back-right.</p>
+      </div>
+
+      <div class="portal-stats">
+        <div class="pstat">
+          <span class="label" data-i18n="portal.handicap_l">Handicap</span>
+          <span class="value">14<span class="dec">.2</span></span>
+          <span class="sub" data-i18n="portal.handicap_sub">↓ 0.4 since April</span>
+        </div>
+        <div class="pstat">
+          <span class="label" data-i18n="portal.rounds_l">Rounds, 2026</span>
+          <span class="value">11</span>
+          <span class="sub" data-i18n="portal.rounds_sub">on pace for 24</span>
+        </div>
+        <div class="pstat">
+          <span class="label" data-i18n="portal.best_l">Best card</span>
+          <span class="value">78</span>
+          <span class="sub" data-i18n="portal.best_sub">7 May · Medal</span>
+        </div>
+        <div class="pstat">
+          <span class="label" data-i18n="portal.locker_l">Locker</span>
+          <span class="value">24</span>
+          <span class="sub" data-i18n="portal.locker_sub">second row, north</span>
+        </div>
+      </div>
+
+      <div class="portal-grid">
+
+        <article class="card card-tee">
+          <header class="card-head">
+            <span class="card-h-label" data-i18n="portal.tee_h">Next tee time</span>
+            <a href="#" class="card-cta" data-i18n="portal.tee_cta">Reschedule →</a>
+          </header>
+          <div class="tee-date">
+            <span class="tee-day" data-i18n="portal.tee_day">SAT</span>
+            <span class="tee-num">17</span>
+            <span class="tee-mon" data-i18n="portal.tee_mon">MAY</span>
+          </div>
+          <p class="tee-time" data-i18n="portal.tee_time">08:42 · 1st tee</p>
+          <p class="tee-with" data-i18n="portal.tee_with">with <b>M. Stathakis</b>, <b>A. Voulgaris</b> &amp; one guest</p>
+          <div class="tee-row">
+            <button type="button" class="tee-btn" data-i18n="portal.tee_btn_guest">Add guest</button>
+            <button type="button" class="tee-btn" data-i18n="portal.tee_btn_cart">Order cart</button>
+            <button type="button" class="tee-btn" data-i18n="portal.tee_btn_cancel">Cancel</button>
+          </div>
+        </article>
+
+        <article class="card card-rounds">
+          <header class="card-head">
+            <span class="card-h-label" data-i18n="portal.rounds_h">Recent rounds</span>
+            <a href="#" class="card-cta" data-i18n="portal.rounds_cta">View all →</a>
+          </header>
+          <ul class="rounds">
+            <li><span class="date" data-i18n="portal.r1_date">12 May</span><span class="fmt">Stableford</span><span class="score">36 pts</span></li>
+            <li><span class="date" data-i18n="portal.r2_date">07 May</span><span class="fmt">Medal</span><span class="score best">78 (+5)</span></li>
+            <li><span class="date" data-i18n="portal.r3_date">28 Apr</span><span class="fmt">Foursomes</span><span class="score">+1 / 9</span></li>
+            <li><span class="date" data-i18n="portal.r4_date">21 Apr</span><span class="fmt" data-i18n="portal.r4_fmt">Casual</span><span class="score">82 (+9)</span></li>
+            <li><span class="date" data-i18n="portal.r5_date">14 Apr</span><span class="fmt">Stableford</span><span class="score">33 pts</span></li>
+          </ul>
+        </article>
+
+        <article class="card card-events">
+          <header class="card-head">
+            <span class="card-h-label" data-i18n="portal.events_h">Diary · upcoming</span>
+            <a href="#" class="card-cta" data-i18n="portal.events_cta">Enter →</a>
+          </header>
+          <ul class="events">
+            <li>
+              <span class="ev-date" data-i18n="portal.ev1_date">24 May</span>
+              <span class="ev-name" data-i18n="portal.ev1_name">Spring Stableford</span>
+              <span class="ev-st" data-i18n="status.open">Open</span>
+            </li>
+            <li>
+              <span class="ev-date" data-i18n="portal.ev2_date">07 Jun</span>
+              <span class="ev-name" data-i18n="portal.ev2_name">Lindos Cup · two-day</span>
+              <span class="ev-st entered" data-i18n="status.entered">Entered</span>
+            </li>
+            <li>
+              <span class="ev-date" data-i18n="portal.ev3_date">21 Jun</span>
+              <span class="ev-name" data-i18n="portal.ev3_name">Captain's Day</span>
+              <span class="ev-st" data-i18n="status.open">Open</span>
+            </li>
+            <li>
+              <span class="ev-date" data-i18n="portal.ev4_date">05 Jul</span>
+              <span class="ev-name" data-i18n="portal.ev4_name">Greek Independence Trophy</span>
+              <span class="ev-st invite" data-i18n="status.invitation">Invitation</span>
+            </li>
+            <li>
+              <span class="ev-date" data-i18n="portal.ev5_date">14 Sep</span>
+              <span class="ev-name" data-i18n="portal.ev5_name">Harradine Salver · 50th</span>
+              <span class="ev-st" data-i18n="status.open">Open</span>
+            </li>
+          </ul>
+        </article>
+
+        <article class="card card-account">
+          <header class="card-head">
+            <span class="card-h-label" data-i18n="portal.account_h">Account</span>
+            <a href="#" class="card-cta" data-i18n="portal.account_cta">Statements →</a>
+          </header>
+          <div class="acc-row">
+            <span class="acc-l" data-i18n="portal.acc_balance_l">Balance</span>
+            <span class="acc-v" data-i18n="portal.acc_balance_v">€ 420.00 <em>in credit</em></span>
+          </div>
+          <div class="acc-row">
+            <span class="acc-l" data-i18n="portal.acc_tier_l">Tier</span>
+            <span class="acc-v" data-i18n="portal.acc_tier_v">Resident · Year 4</span>
+          </div>
+          <div class="acc-row">
+            <span class="acc-l" data-i18n="portal.acc_renewed_l">Renewed</span>
+            <span class="acc-v" data-i18n="portal.acc_renewed_v">14 January 2026</span>
+          </div>
+          <div class="acc-row">
+            <span class="acc-l" data-i18n="portal.acc_passes_l">Guest passes</span>
+            <span class="acc-v" data-i18n="portal.acc_passes_v">3 of 4 remaining, May</span>
+          </div>
+          <div class="acc-row">
+            <span class="acc-l" data-i18n="portal.acc_recip_l">Reciprocal access</span>
+            <span class="acc-v" data-i18n="portal.acc_recip_v">Anchor tier only</span>
+          </div>
+        </article>
+
+        <article class="card card-conditions">
+          <header class="card-head">
+            <span class="card-h-label" data-i18n="portal.cond_h">On the course today</span>
+          </header>
+          <ul class="cond">
+            <li><span data-i18n="portal.cond_greens_l">Greens</span><span data-i18n="portal.cond_greens_v">Cut · 3.2 mm · firm, true</span></li>
+            <li><span data-i18n="portal.cond_fairways_l">Fairways</span><span data-i18n="portal.cond_fairways_v">Cut · 14 mm</span></li>
+            <li><span data-i18n="portal.cond_pins_l">Pins</span><span data-i18n="portal.cond_pins_v">Day 2 · back-right rotation</span></li>
+            <li><span data-i18n="portal.cond_carts_l">Carts</span><span data-i18n="portal.cond_carts_v">Path &amp; rough only</span></li>
+            <li><span data-i18n="portal.cond_wind_l">Wind</span><span data-i18n="portal.cond_wind_v">SE 12 kt, gusting 17</span></li>
+            <li><span data-i18n="portal.cond_note_l">Note</span><span data-i18n="portal.cond_note_v">New rake placement, 8th green</span></li>
+          </ul>
+        </article>
+
+        <article class="card card-quick">
+          <header class="card-head">
+            <span class="card-h-label" data-i18n="portal.quick_h">Quick</span>
+          </header>
+          <ul class="quick">
+            <li><a href="#" data-i18n="portal.q1">Book a lesson with the pro</a></li>
+            <li><a href="#" data-i18n="portal.q2">Order from the pro shop</a></li>
+            <li><a href="#" data-i18n="portal.q3">Reserve the dining room</a></li>
+            <li><a href="#" data-i18n="portal.q4">Submit a card</a></li>
+            <li><a href="#" data-i18n="portal.q5">Members' directory</a></li>
+            <li><a href="#" data-i18n="portal.q6">House rules &amp; etiquette</a></li>
+          </ul>
+        </article>
+      </div>
+
+      <footer class="portal-foot">
+        <span>Rodos Golf Club · Members' Pavilion · v.1</span>
+        <span data-i18n="portal.foot_last">Last sign-in: 11 May, 19:04 · Rhodes</span>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script>
+/* -------------------------------------------------------- nav scrolled */
+const nav = document.getElementById('nav');
+const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 30);
+onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+
+/* -------------------------------------------------------- footer year */
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* -------------------------------------------------------- hole grid */
+const holes = [
+  {n:1,par:4,y:380,sig:false,note:"A welcoming opener — a long par four sweeping toward the morning sun."},
+  {n:2,par:5,y:520,sig:false,note:"A three-shot par five that rewards a brave second over the cross-bunker."},
+  {n:3,par:3,y:165,sig:true, note:"Signature short hole, falling toward an olive grove."},
+  {n:4,par:4,y:410,sig:false,note:"Tight tee shot, with the prevailing wind helping you home."},
+  {n:5,par:4,y:370,sig:false,note:"A subtle dogleg left — favour the right side of the fairway."},
+  {n:6,par:5,y:540,sig:false,note:"The longest hole of the front — a reachable five for the brave."},
+  {n:7,par:3,y:190,sig:false,note:"Carry the front bunker; the green slopes gently from back to front."},
+  {n:8,par:4,y:430,sig:true, note:"Sea-facing tee. The Aegean to your left, the entire round at your feet."},
+  {n:9,par:4,y:395,sig:false,note:"Back to the clubhouse beneath the olives — the easiest hole to misread."},
+  {n:10,par:4,y:415,sig:false,note:"The second loop begins. A muscular par four with bunkers down the right."},
+  {n:11,par:5,y:560,sig:true, note:"Signature par five — a sweeping right-hand curve along the inland boundary."},
+  {n:12,par:4,y:340,sig:false,note:"A drivable four for the long and the foolish."},
+  {n:13,par:3,y:175,sig:false,note:"All carry over a small pond — keep the head still."},
+  {n:14,par:4,y:420,sig:false,note:"The wind awakens here; aim a club more than you think."},
+  {n:15,par:4,y:445,sig:false,note:"Two well-shaped shots required; no place to bail."},
+  {n:16,par:5,y:510,sig:false,note:"A genuine birdie chance — but watch the cross-fairway bunker on the second."},
+  {n:17,par:3,y:205,sig:true, note:"The penultimate test — long iron to a raised green, framed by cypress."},
+  {n:18,par:4,y:425,sig:false,note:"Home in front of the clubhouse, the bay glinting beyond the eighteenth green."},
+];
+const toRoman = n => ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII'][n-1];
+
+const grid = document.querySelector('.holes');
+grid.innerHTML = holes.map((h,i) => `
+  <article class="hole ${h.sig ? 'signature':''}" role="listitem">
+    <div class="top">
+      <span class="num">${toRoman(h.n)}</span>
+      <span class="par"><span data-i18n="round.par_label">Par</span> <b>${h.par}</b></span>
+    </div>
+    <div class="yards">${h.y}<span data-i18n="round.yds_label">YDS</span></div>
+    <div class="note" data-hole-i="${i}">${h.note}</div>
+  </article>
+`).join('');
+
+/* -------------------------------------------------------- reveal */
+const reveals = document.querySelectorAll('.section, .stats, .dome, .cta, .foot, .patrons');
+reveals.forEach(el => el.classList.add('reveal'));
+const ro = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.classList.add('in');
+      // chapter rule
+      e.target.querySelector?.('.chapter')?.classList.add('in');
+      ro.unobserve(e.target);
+    }
+  });
+}, {threshold:.12});
+reveals.forEach(el => ro.observe(el));
+
+/* -------------------------------------------------------- count up */
+const easeOut = t => 1 - Math.pow(1 - t, 3);
+const countUp = (node, target) => {
+  const dur = 1200; const start = performance.now();
+  const tick = (now) => {
+    const t = Math.min(1, (now - start) / dur);
+    const val = Math.round(target * easeOut(t));
+    node.textContent = val.toLocaleString();
+    if(t < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+};
+const statsEl = document.querySelector('.stats');
+const statObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      statsEl.querySelectorAll('[data-count]').forEach(n => countUp(n, parseInt(n.dataset.count,10)));
+      statObs.disconnect();
+    }
+  });
+},{threshold:.4});
+statObs.observe(statsEl);
+
+/* -------------------------------------------------------- hero entrance */
+document.body.classList.add('loaded');
+
+/* -------------------------------------------------------- members modal & portal */
+const modal  = document.getElementById('loginModal');
+const portal = document.getElementById('portal');
+let lastFocus = null;
+
+function openLogin(){
+  lastFocus = document.activeElement;
+  modal.hidden = false;
+  requestAnimationFrame(() => modal.classList.add('open'));
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => modal.querySelector('input')?.focus(), 350);
+}
+function closeLogin(){
+  modal.classList.remove('open');
+  setTimeout(() => {
+    modal.hidden = true;
+    if(!portal.classList.contains('open')) document.body.style.overflow = '';
+    if(lastFocus && document.body.contains(lastFocus)) lastFocus.focus();
+  }, 360);
+}
+function handleLogin(form){
+  const raw = (form.email.value || '').trim();
+  let first = 'Konstantinos', full = 'Konstantinos M.';
+  if(raw){
+    const local = raw.split('@')[0].replace(/[._\-+0-9]+/g,' ').trim();
+    if(local){
+      const parts = local.split(/\s+/);
+      first = parts[0][0].toUpperCase() + parts[0].slice(1).toLowerCase();
+      const last = parts[1] ? (parts[1][0].toUpperCase() + '.') : 'M.';
+      full = first + ' ' + last;
+    }
+  }
+  currentName = first;
+  currentFull = full;
+  document.getElementById('portalName').textContent = full;
+  renderPortalTitle();
+  closeLogin();
+  setTimeout(openPortal, 260);
+}
+function openPortal(){
+  portal.hidden = false;
+  requestAnimationFrame(() => portal.classList.add('open'));
+  document.body.style.overflow = 'hidden';
+  portal.scrollTo({top:0});
+}
+function logout(){
+  portal.classList.remove('open');
+  setTimeout(() => {
+    portal.hidden = true;
+    document.body.style.overflow = '';
+  }, 500);
+}
+document.addEventListener('keydown', (e) => {
+  if(e.key !== 'Escape') return;
+  if(portal.classList.contains('open')) logout();
+  else if(modal.classList.contains('open')) closeLogin();
+});
+
+/* ============================================================ i18n */
+let currentLang = 'en';
+let currentName = 'Konstantinos';
+let currentFull = 'Konstantinos M.';
+
+const T = {};
+
+T.en = {
+  'nav.setting':"Setting",'nav.course':"Course",'nav.round':"The Round",'nav.services':"Services",'nav.membership':"Membership",'nav.patrons':"Patrons",'nav.visit':"Visit",'nav.members':"Members",'nav.reserve':"Reserve a Tee",
+  'hero.eyebrow_b':"Eastern Shore, Rhodes",'hero.line1':"Afandou",'hero.line2':'By the <span class="amp">Aegean</span>','hero.sub':'An eighteen-hole championship course laid above <em>Afandou Bay</em>, a short walk from the temple of Athena and twenty-two kilometres of coastal road from the gates of Rhodes Town.','hero.by':"Designed by <b>Donald Harradine</b>",'hero.specs':"Par <b>73</b> · <b>6,800</b> yds",'hero.scroll':"Scroll",'hero.fig_caption':"FIG. I — Afandou Bay, looking south",
+  'stats.par_l':"Par",'stats.par_sub':"championship",'stats.yds_l':"Yardage",'stats.yds_sub':"from the tips",'stats.holes_l':"Holes",'stats.holes_sub':"one full round",'stats.opened_l':"Opened",'stats.opened_sub':"May, by Donald Harradine",'stats.season_l':"Season",'stats.season_v':"All year",'stats.season_sub':"Mediterranean climate",
+  'ch.setting':"The Setting",'ch.course':"The Course",'ch.round':"The Round",'ch.services':"Services",'ch.membership':"Membership",'ch.dome':"The Great Blue Dome",'ch.visit':"Visit",'ch.patrons':"Patrons",
+  'setting.quote':'<span class="dash">—</span> Above the long curve of <em>Afandou Bay</em>, on the road to Lindos, the course runs east toward the <em>temple of Athena</em> and the great blue dome of the Aegean.','setting.body1':"Twenty-two kilometres from Rhodes Town, the championship course at Afandou occupies a generous coastal plain between the hills of the interior and the rocky shoreline below. The course is open year-round and its tactical layout is widely regarded as the most accomplished piece of golf architecture in the Dodecanese.",'setting.body2':"To the south, the silhouette of Lindos; to the north, the road back toward Rhodes Town; and immediately beneath the eighth tee, the coastline drops away to the sea.",
+  'course.h2':"Trees, fairways, <em>and greens</em> — laid with different grasses to stay green all year.",'course.p1':"Donald Harradine, the Anglo-Swiss architect whose courses run from the Ticino to the Algarve, opened Afandou in May 1973. The design uses a carefully chosen blend of grass species so that fairway and green hold their colour through every month of the Rhodian year.",'course.p2':"The tactical features of the layout were drawn to <em>challenge good scoring</em> — for amateurs and professionals alike — without ever punishing the visiting golfer.",
+  'course.architect_l':"Architect",'course.opened_l':"Opened",'course.opened_v':"May <em>1973</em>",'course.config_l':"Configuration",'course.config_v':"One 18-hole loop",'course.length_l':"Total length",'course.length_v':"6,800 <em>yds</em>",'course.standard_l':"Standard",'course.standard_v':"Championship",'course.condition_l':"Condition",'course.condition_v':"Open year-round",'course.diagram_caption':"Indicative layout — par 4, dogleg right",
+  'round.h2':"Eighteen holes, <em>two loops of nine</em>, returning to the clubhouse beneath the olives.",'round.note':"Signature holes are highlighted in terracotta. A full yardage card is available at the pro shop.",'round.key_sig':"Signature hole",'round.key_hover':"Hover any tile for a note",'round.key_yards':"Yardages indicative, from the white tees",'round.par_label':"Par",'round.yds_label':"YDS",
+  'svc.caddy_h':"Caddy <em>service</em>",'svc.caddy_p':"Experienced caddies from the village, with intimate knowledge of every line, lay-up and prevailing breeze across the property.",'svc.carts_h':"Carts <em>&amp; trolleys</em>",'svc.carts_p':"Electric carts and hand trolleys available at moderate hire from the pro shop. Reserve in advance for high season.",'svc.clubs_h':"Clubs <em>&amp; balls</em>",'svc.clubs_p':"A full complement of rental clubs in men's and ladies' fittings, with practice balls available for the range below the clubhouse.",'svc.tuition_h':"Tuition",'svc.tuition_p':"Private and group instruction with the club's resident professional, including short-game clinics and on-course playing lessons.",
+  'mem.h2':"A small association of <em>resident &amp; visiting players</em>, bound to the Bay by a long quiet love of the game.",'mem.lede':"Three tiers, each with its own privileges and obligations. New applications are reviewed by the club secretary and considered at the seasonal members' meeting in February and September.",
+  'mem.t1_name':"The Visiting Card",'mem.t1_tag':"Annual visitor's passport",'mem.t1_l1':"Twelve rounds per calendar year",'mem.t1_l2':"Advance booking up to fourteen days",'mem.t1_l3':"Members' rates on instruction &amp; hire",'mem.t1_l4':"One guest per round at member price",'mem.t1_l5':"Use of clubhouse &amp; locker on the day",'mem.t1_price':"On enquiry",
+  'mem.t2_name':"Resident",'mem.t2_tag':"Annual full membership",'mem.t2_l1':"Unlimited play, every day of the year",'mem.t2_l2':"Named locker at the clubhouse",'mem.t2_l3':"Four monthly guest passes",'mem.t2_l4':"Handicap administration &amp; events",'mem.t2_l5':"Members' lounge, dining &amp; terrace",'mem.t2_l6':"Priority on competition entries",'mem.t2_price':"On enquiry",'mem.t2_badge':"Most chosen",
+  'mem.t3_name':"Anchor",'mem.t3_tag':"Five-year founding membership",'mem.t3_l1':"All Resident privileges, for five years",'mem.t3_l2':"Reciprocal play across the Mediterranean network",'mem.t3_l3':"Named storage at the pavilion",'mem.t3_l4':"A seat at the founders' table",'mem.t3_l5':"Annual prospectus &amp; handbook",'mem.t3_l6':"Two transferable guest cards each year",'mem.t3_price':"By invitation",
+  'mem.apply_h_left':"How to apply",'mem.apply_p1':"Resident &amp; Anchor applications require evidence of regular play and a current handicap, along with a proposer and seconder from the existing membership. A short conversation with the club secretary follows, and applications are reviewed at the seasonal meeting.",'mem.apply_p2':"The Visiting Card is open to all golfers in good standing and is issued by return.",'mem.apply_h_right':"Reciprocal access",'mem.apply_p3':"Anchor members enjoy reciprocal arrangements with a curated network of clubs across the eastern Mediterranean — Greece, Cyprus, the Adriatic coast and the Algarve. The current schedule and contacts are kept in the members' handbook and updated each February.",'mem.apply_cta':"Request the prospectus",
+  'dome.quote':'The great blue dome <em>of the Aegean</em> arches over the course from the first tee to the eighteenth green — <em>vibrant</em> in spring, warm through summer, mild and bright in winter.<sup>*</sup>','dome.spring_l':"Spring · Mar–May",'dome.spring_v':"Wildflowers along the rough; the fairways are at their <em>greenest</em>.",'dome.summer_l':"Summer · Jun–Sep",'dome.summer_v':"Dry, bright, breeze off the sea; tee from <em>early morning</em>.",'dome.winter_l':"Winter · Dec–Feb",'dome.winter_v':"Mid-50s to mid-60s °F. <em>Quiet</em>, with the course to yourself.",
+  'visit.h2':"The course is <em>twenty-two kilometres</em> from the gates of Rhodes Town.",'visit.addr_l':"Address",'visit.addr_v':"Afandou Golf Course<br/>85103 Rodos, Greece",'visit.contact_l':"Telephone &amp; Email",'visit.byroad_l':"By road from",'visit.byroad_v':"Rhodes Town <em>— 22 km</em><br/>Diagoras Airport <em>— 30 km</em><br/>Lindos <em>— 28 km</em>",'visit.byair_l':"By air",'visit.byair_v':"Daily flights to Rhodes from Athens via Aegean. Seasonal European charters direct to Diagoras.",'visit.map_legend':"Rhodes — eastern coast · scale approx.",'visit.rhodes_town':"Rhodes Town",'visit.afandou':"Afandou ●",'visit.lindos':"Lindos",
+  'pat.h2':"Friends of the bay — <em>a small constellation</em> of houses who keep the course as it is, and as it always was.",'pat.lede':"The club is supported by a careful list of principal partners, patrons and suppliers — a long-form association with houses who share its sense of place, season and craft.",'pat.tier1_label':"Principal partners",'pat.tier2_label':"Patrons",'pat.tier3_label':"Suppliers",
+  'pat.p1_sub':"Distillers, Athens since 1898",'pat.p2_sub':"Wines of Drama",'pat.p3_sub':"Timepieces &amp; instruments",'pat.p4_sub':"Cold-pressed, Lindos",'pat.p5_sub':"Hotels of the islands",'pat.p6_sub':"Yacht riggers since 1962",'pat.p7_sub':"Golf academies",
+  'pat.aside_h':"Becoming a partner",'pat.aside_p':"Partnership enquiries are handled by the club secretary. We collaborate with a small number of houses each season, on terms that respect the property and the privacy of our members.",'pat.aside_cta':"Write to the secretary",
+  'cta.lead':"Tee times from <em>sunrise</em>. Fees, equipment hire and instruction <em>on enquiry</em>.",'cta.btn_reserve':"Reserve a tee",'cta.btn_call':"Call the pro shop",
+  'foot.brand_em':"by the Aegean.",'foot.h_course':"Course",'foot.h_visit':"Visit",'foot.find_us':"Find us",'foot.l_reserve':"Reserve",'foot.h_letters':"Letters from the bay",'foot.news_placeholder':"Your email address",'foot.news_button':"Subscribe →",'foot.news_thanks':"Thank you ✓",'foot.news_note':"Seasonal notes, weather, and a few words from the pro shop. Four times a year.",'foot.credit':"Designed at sea level · Set in Fraunces, Newsreader &amp; DM Mono",
+  'modal.eyebrow':"Members' Pavilion · Restricted",'modal.title':"<em>Welcome</em> back.",'modal.lede':"Members may sign in to view tee times, recent rounds, statements and seasonal competitions.",'modal.email_l':"Member email or number",'modal.pass_l':"Password",'modal.remember':"Remember this device",'modal.forgot':"Forgot?",'modal.submit':"Enter the pavilion",'modal.foot':'Not yet a member? <a href="#membership" onclick="closeLogin()">Read about joining</a>.','modal.disclaimer':"Demonstration only — any credentials open the members' area.",
+  'portal.brand_em':"· Members' Pavilion",'portal.signout':"Sign out",'portal.kicker':"Καλημέρα · Good morning",'portal.title':'Welcome back, <em><span id="portalFirst">{name}</span></em>.','portal.sub':"The course is open. South-easterly twelve knots, twenty-four degrees. The greens were cut at dawn; the eighth pin is back-right.",
+  'portal.handicap_l':"Handicap",'portal.handicap_sub':"↓ 0.4 since April",'portal.rounds_l':"Rounds, 2026",'portal.rounds_sub':"on pace for 24",'portal.best_l':"Best card",'portal.best_sub':"7 May · Medal",'portal.locker_l':"Locker",'portal.locker_sub':"second row, north",
+  'portal.tee_h':"Next tee time",'portal.tee_cta':"Reschedule →",'portal.tee_day':"SAT",'portal.tee_mon':"MAY",'portal.tee_time':"08:42 · 1st tee",'portal.tee_with':"with <b>M. Stathakis</b>, <b>A. Voulgaris</b> &amp; one guest",'portal.tee_btn_guest':"Add guest",'portal.tee_btn_cart':"Order cart",'portal.tee_btn_cancel':"Cancel",
+  'portal.rounds_h':"Recent rounds",'portal.rounds_cta':"View all →",'portal.r1_date':"12 May",'portal.r2_date':"07 May",'portal.r3_date':"28 Apr",'portal.r4_date':"21 Apr",'portal.r4_fmt':"Casual",'portal.r5_date':"14 Apr",
+  'portal.events_h':"Diary · upcoming",'portal.events_cta':"Enter →",'portal.ev1_date':"24 May",'portal.ev1_name':"Spring Stableford",'portal.ev2_date':"07 Jun",'portal.ev2_name':"Lindos Cup · two-day",'portal.ev3_date':"21 Jun",'portal.ev3_name':"Captain's Day",'portal.ev4_date':"05 Jul",'portal.ev4_name':"Greek Independence Trophy",'portal.ev5_date':"14 Sep",'portal.ev5_name':"Harradine Salver · 50th",'status.open':"Open",'status.entered':"Entered",'status.invitation':"Invitation",
+  'portal.account_h':"Account",'portal.account_cta':"Statements →",'portal.acc_balance_l':"Balance",'portal.acc_balance_v':"€ 420.00 <em>in credit</em>",'portal.acc_tier_l':"Tier",'portal.acc_tier_v':"Resident · Year 4",'portal.acc_renewed_l':"Renewed",'portal.acc_renewed_v':"14 January 2026",'portal.acc_passes_l':"Guest passes",'portal.acc_passes_v':"3 of 4 remaining, May",'portal.acc_recip_l':"Reciprocal access",'portal.acc_recip_v':"Anchor tier only",
+  'portal.cond_h':"On the course today",'portal.cond_greens_l':"Greens",'portal.cond_greens_v':"Cut · 3.2 mm · firm, true",'portal.cond_fairways_l':"Fairways",'portal.cond_fairways_v':"Cut · 14 mm",'portal.cond_pins_l':"Pins",'portal.cond_pins_v':"Day 2 · back-right rotation",'portal.cond_carts_l':"Carts",'portal.cond_carts_v':"Path &amp; rough only",'portal.cond_wind_l':"Wind",'portal.cond_wind_v':"SE 12 kt, gusting 17",'portal.cond_note_l':"Note",'portal.cond_note_v':"New rake placement, 8th green",
+  'portal.quick_h':"Quick",'portal.q1':"Book a lesson with the pro",'portal.q2':"Order from the pro shop",'portal.q3':"Reserve the dining room",'portal.q4':"Submit a card",'portal.q5':"Members' directory",'portal.q6':"House rules &amp; etiquette",'portal.foot_last':"Last sign-in: 11 May, 19:04 · Rhodes"
+};
+
+T.el = {
+  'nav.setting':"Τοποθεσία",'nav.course':"Γήπεδο",'nav.round':"Ο Γύρος",'nav.services':"Υπηρεσίες",'nav.membership':"Συνδρομές",'nav.patrons':"Χορηγοί",'nav.visit':"Επίσκεψη",'nav.members':"Μέλη",'nav.reserve':"Κράτηση",
+  'hero.eyebrow_b':"Ανατολική Ακτή, Ρόδος",'hero.line1':"Αφάντου",'hero.line2':'Στο <span class="amp">Αιγαίο</span>','hero.sub':"Ένα γήπεδο πρωταθλημάτων δεκαοκτώ οπών, απλωμένο πάνω από τον <em>κόλπο της Αφάντου</em>· λίγα βήματα από τον ναό της Αθηνάς και είκοσι δύο χιλιόμετρα παραλιακής διαδρομής από τις πύλες της Ρόδου.",'hero.by':"Σχεδιάστηκε από τον <b>Donald Harradine</b>",'hero.specs':"Par <b>73</b> · <b>6.800</b> γιάρδες",'hero.scroll':"Κύλιση",'hero.fig_caption':"ΕΙΚ. I — Κόλπος Αφάντου, νότια θέα",
+  'stats.par_l':"Par",'stats.par_sub':"πρωταθλημάτων",'stats.yds_l':"Γιάρδες",'stats.yds_sub':"από τα πίσω tees",'stats.holes_l':"Οπές",'stats.holes_sub':"μία πλήρης διαδρομή",'stats.opened_l':"Εγκαίνια",'stats.opened_sub':"Μάιος, από τον Donald Harradine",'stats.season_l':"Σεζόν",'stats.season_v':"Όλο τον χρόνο",'stats.season_sub':"Μεσογειακό κλίμα",
+  'ch.setting':"Η Τοποθεσία",'ch.course':"Το Γήπεδο",'ch.round':"Ο Γύρος",'ch.services':"Υπηρεσίες",'ch.membership':"Συνδρομές",'ch.dome':"Ο Μεγάλος Γαλάζιος Θόλος",'ch.visit':"Επίσκεψη",'ch.patrons':"Χορηγοί",
+  'setting.quote':'<span class="dash">—</span> Πάνω από τη μεγάλη καμπύλη του <em>κόλπου της Αφάντου</em>, στον δρόμο προς τη Λίνδο, το γήπεδο εκτείνεται ανατολικά, προς τον <em>ναό της Αθηνάς</em> και τον μεγάλο γαλάζιο θόλο του Αιγαίου.','setting.body1':"Σε απόσταση είκοσι δύο χιλιομέτρων από τη Ρόδο, το γήπεδο πρωταθλημάτων της Αφάντου καταλαμβάνει μια γενναιόδωρη παράκτια πεδιάδα ανάμεσα στους λόφους της ενδοχώρας και στη βραχώδη ακτή. Το γήπεδο είναι ανοιχτό όλο τον χρόνο και η τακτική του διάταξη θεωρείται ευρέως ως το πιο επιτυχημένο έργο γκολφ-αρχιτεκτονικής στα Δωδεκάνησα.",'setting.body2':"Νότια, η σιλουέτα της Λίνδου· βόρεια, ο δρόμος που γυρίζει στη Ρόδο· και ακριβώς κάτω από το όγδοο tee, η ακτή κατεβαίνει απότομα προς τη θάλασσα.",
+  'course.h2':"Δέντρα, fairways <em>και greens</em> — με διαφορετικά είδη χλόης ώστε να μένουν πράσινα όλο τον χρόνο.",'course.p1':"Ο Donald Harradine, ο αγγλο-ελβετός αρχιτέκτονας με γήπεδα από το Τιτσίνο ως την Αλγκάρβε, εγκαινίασε την Αφάντου τον Μάιο του 1973. Ο σχεδιασμός χρησιμοποιεί ένα προσεκτικά επιλεγμένο μείγμα ειδών χλόης ώστε fairway και green να διατηρούν το χρώμα τους κάθε μήνα του ροδιακού χρόνου.",'course.p2':"Τα τακτικά στοιχεία της διάταξης σχεδιάστηκαν για να <em>προκαλούν το καλό σκορ</em> — τόσο για ερασιτέχνες όσο και για επαγγελματίες — χωρίς ποτέ να τιμωρούν τον επισκέπτη.",
+  'course.architect_l':"Αρχιτέκτονας",'course.opened_l':"Εγκαίνια",'course.opened_v':"Μάιος <em>1973</em>",'course.config_l':"Διάταξη",'course.config_v':"Μία διαδρομή 18 οπών",'course.length_l':"Συνολικό μήκος",'course.length_v':"6.800 <em>γιάρδες</em>",'course.standard_l':"Επίπεδο",'course.standard_v':"Πρωταθλημάτων",'course.condition_l':"Λειτουργία",'course.condition_v':"Ανοιχτό όλο τον χρόνο",'course.diagram_caption':"Ενδεικτική διάταξη — παρ 4, δεξιά γωνία",
+  'round.h2':"Δεκαοκτώ οπές, <em>δύο γύροι των εννέα</em>, με επιστροφή στο clubhouse κάτω από τις ελιές.",'round.note':"Τα σημαντικότερα τρου είναι σημειωμένα σε τερακότα. Πλήρης κάρτα αποστάσεων διατίθεται στο pro shop.",'round.key_sig':"Signature οπή",'round.key_hover':"Περάστε τον κέρσορα για σημείωση",'round.key_yards':"Ενδεικτικές αποστάσεις από τα λευκά tees",'round.par_label':"Par",'round.yds_label':"YDS",
+  'svc.caddy_h':"Υπηρεσία <em>caddy</em>",'svc.caddy_p':"Έμπειροι caddies από το χωριό, με βαθιά γνώση κάθε γραμμής, κάθε lay-up και του ανέμου που πνέει στο γήπεδο.",'svc.carts_h':"Carts <em>&amp; τρόλεϊ</em>",'svc.carts_p':"Ηλεκτρικά carts και χειροκίνητα τρόλεϊ, με προσιτή χρέωση από το pro shop. Συνιστάται κράτηση εκ των προτέρων κατά την υψηλή σεζόν.",'svc.clubs_h':"Μπαστούνια <em>&amp; μπάλες</em>",'svc.clubs_p':"Πλήρης σειρά ενοικιαζόμενων μπαστουνιών σε ανδρικές και γυναικείες ρυθμίσεις, με μπάλες προπόνησης για το driving range κάτω από το clubhouse.",'svc.tuition_h':"Μαθήματα",'svc.tuition_p':"Ιδιωτικά και ομαδικά μαθήματα από τον επαγγελματία του ομίλου, με κλινικές short-game και μαθήματα παιχνιδιού στο γήπεδο.",
+  'mem.h2':"Μια μικρή κοινότητα <em>μόνιμων &amp; επισκεπτών παικτών</em>, δεμένη με τον Κόλπο από μια μακρά, ήρεμη αγάπη για το παιχνίδι.",'mem.lede':"Τρεις βαθμίδες, η καθεμία με τα δικά της προνόμια και τις δικές της υποχρεώσεις. Οι νέες αιτήσεις εξετάζονται από τον γραμματέα και κρίνονται στην εποχιακή συνεδρίαση των μελών, τον Φεβρουάριο και τον Σεπτέμβριο.",
+  'mem.t1_name':"Η Κάρτα Επισκέπτη",'mem.t1_tag':"Ετήσιο διαβατήριο επισκέπτη",'mem.t1_l1':"Δώδεκα γύροι ανά ημερολογιακό έτος",'mem.t1_l2':"Κράτηση έως δεκατέσσερις ημέρες νωρίτερα",'mem.t1_l3':"Τιμές μέλους σε μαθήματα &amp; ενοικιάσεις",'mem.t1_l4':"Ένας προσκεκλημένος ανά γύρο, σε τιμή μέλους",'mem.t1_l5':"Χρήση clubhouse &amp; ντουλάπας την ημέρα παιχνιδιού",'mem.t1_price':"Κατόπιν αιτήματος",
+  'mem.t2_name':"Μόνιμο Μέλος",'mem.t2_tag':"Ετήσια πλήρης συνδρομή",'mem.t2_l1':"Απεριόριστο παιχνίδι, κάθε ημέρα του χρόνου",'mem.t2_l2':"Προσωπική ντουλάπα στο clubhouse",'mem.t2_l3':"Τέσσερις προσκλήσεις ανά μήνα",'mem.t2_l4':"Διαχείριση handicap &amp; διοργανώσεις",'mem.t2_l5':"Lounge, εστιατόριο &amp; βεράντα μελών",'mem.t2_l6':"Προτεραιότητα σε συμμετοχές",'mem.t2_price':"Κατόπιν αιτήματος",'mem.t2_badge':"Πιο δημοφιλές",
+  'mem.t3_name':"Άγκυρα",'mem.t3_tag':"Πενταετής ιδρυτική συνδρομή",'mem.t3_l1':"Όλα τα προνόμια Μόνιμου, για πέντε χρόνια",'mem.t3_l2':"Αμοιβαία παιχνίδια στο μεσογειακό δίκτυο",'mem.t3_l3':"Προσωπικός χώρος φύλαξης στο pavilion",'mem.t3_l4':"Θέση στο τραπέζι των ιδρυτών",'mem.t3_l5':"Ετήσιος οδηγός &amp; εγχειρίδιο",'mem.t3_l6':"Δύο μεταβιβάσιμες κάρτες προσκεκλημένων ετησίως",'mem.t3_price':"Κατόπιν πρόσκλησης",
+  'mem.apply_h_left':"Πώς γίνεται η αίτηση",'mem.apply_p1':"Οι αιτήσεις για Μόνιμο &amp; Άγκυρα απαιτούν τεκμηρίωση τακτικού παιχνιδιού και τρέχοντος handicap, καθώς και έναν προτείνοντα και έναν δεύτερο εγγυητή από τα υπάρχοντα μέλη. Ακολουθεί σύντομη συζήτηση με τον γραμματέα και η αίτηση εξετάζεται στην εποχιακή συνεδρίαση.",'mem.apply_p2':"Η Κάρτα Επισκέπτη απευθύνεται σε όλους τους παίκτες καλής φήμης και εκδίδεται άμεσα.",'mem.apply_h_right':"Αμοιβαία πρόσβαση",'mem.apply_p3':"Τα μέλη Άγκυρα απολαμβάνουν αμοιβαίες συμφωνίες με ένα επιμελημένο δίκτυο ομίλων της ανατολικής Μεσογείου — Ελλάδα, Κύπρο, Αδριατική και Αλγκάρβε. Το τρέχον πρόγραμμα και τα στοιχεία επικοινωνίας βρίσκονται στο εγχειρίδιο μελών και ενημερώνονται κάθε Φεβρουάριο.",'mem.apply_cta':"Αίτηση οδηγού",
+  'dome.quote':'Ο μεγάλος γαλάζιος θόλος <em>του Αιγαίου</em> τοξωτά σκεπάζει το γήπεδο, από το πρώτο tee μέχρι το δέκατο όγδοο green — <em>έντονος</em> την άνοιξη, ζεστός το καλοκαίρι, ήπιος και διάφανος τον χειμώνα.<sup>*</sup>','dome.spring_l':"Άνοιξη · Μάρ–Μάι",'dome.spring_v':"Αγριολούλουδα στο rough· τα fairways είναι στο <em>πιο πράσινο</em> τους.",'dome.summer_l':"Καλοκαίρι · Ιούν–Σεπ",'dome.summer_v':"Ξηρό, λαμπερό, με αύρα από τη θάλασσα· tee από το <em>πρώτο πρωινό</em>.",'dome.winter_l':"Χειμώνας · Δεκ–Φεβ",'dome.winter_v':"10–18 °C. <em>Ησυχία</em>, με το γήπεδο όλο δικό σας.",
+  'visit.h2':"Το γήπεδο απέχει <em>είκοσι δύο χιλιόμετρα</em> από τις πύλες της Ρόδου.",'visit.addr_l':"Διεύθυνση",'visit.addr_v':"Afandou Golf Course<br/>85103 Ρόδος, Ελλάδα",'visit.contact_l':"Τηλέφωνο &amp; Email",'visit.byroad_l':"Με αυτοκίνητο από",'visit.byroad_v':"Ρόδος <em>— 22 χλμ</em><br/>Αεροδρόμιο Διαγόρας <em>— 30 χλμ</em><br/>Λίνδος <em>— 28 χλμ</em>",'visit.byair_l':"Αεροπορικώς",'visit.byair_v':"Καθημερινές πτήσεις στη Ρόδο από Αθήνα με Aegean. Εποχιακές ευρωπαϊκές πτήσεις charter απευθείας στο Διαγόρα.",'visit.map_legend':"Ρόδος — ανατολική ακτή · κλίμακα προσεγγιστική",'visit.rhodes_town':"Ρόδος",'visit.afandou':"Αφάντου ●",'visit.lindos':"Λίνδος",
+  'pat.h2':"Φίλοι του Κόλπου — <em>μια μικρή ομάδα</em> οίκων που κρατούν το γήπεδο όπως είναι, και όπως ήταν πάντα.",'pat.lede':"Ο όμιλος υποστηρίζεται από μια προσεκτικά επιλεγμένη λίστα κύριων εταίρων, χορηγών και προμηθευτών — μια μακροχρόνια σχέση με οίκους που μοιράζονται την ίδια αίσθηση τόπου, εποχής και τέχνης.",'pat.tier1_label':"Κύριοι εταίροι",'pat.tier2_label':"Χορηγοί",'pat.tier3_label':"Προμηθευτές",
+  'pat.p1_sub':"Αποστακτές, Αθήνα από το 1898",'pat.p2_sub':"Οίνοι Δράμας",'pat.p3_sub':"Ωρολόγια &amp; όργανα",'pat.p4_sub':"Ψυχρή πίεση, Λίνδος",'pat.p5_sub':"Ξενοδοχεία των νησιών",'pat.p6_sub':"Ναυτικοί ιστιοραφές από το 1962",'pat.p7_sub':"Σχολές γκολφ",
+  'pat.aside_h':"Συνεργασία με τον όμιλο",'pat.aside_p':"Οι αιτήσεις συνεργασίας απευθύνονται στον γραμματέα του ομίλου. Συνεργαζόμαστε με λίγους οίκους ανά εποχή, με όρους που σέβονται το γήπεδο και την ιδιωτικότητα των μελών μας.",'pat.aside_cta':"Επικοινωνία με τον γραμματέα",
+  'cta.lead':"Tee times από την <em>ανατολή</em>. Τέλη, ενοικίαση εξοπλισμού και μαθήματα <em>κατόπιν αιτήματος</em>.",'cta.btn_reserve':"Κράτηση",'cta.btn_call':"Καλέστε το pro shop",
+  'foot.brand_em':"στο Αιγαίο.",'foot.h_course':"Γήπεδο",'foot.h_visit':"Επίσκεψη",'foot.find_us':"Βρείτε μας",'foot.l_reserve':"Κράτηση",'foot.h_letters':"Γράμματα από τον Κόλπο",'foot.news_placeholder':"Η διεύθυνσή σας email",'foot.news_button':"Εγγραφή →",'foot.news_thanks':"Ευχαριστούμε ✓",'foot.news_note':"Εποχιακές σημειώσεις, καιρός και λίγα λόγια από το pro shop. Τέσσερις φορές τον χρόνο.",'foot.credit':"Σχεδιασμός στο επίπεδο της θάλασσας · Στοιχειοθεσία σε Fraunces, Newsreader &amp; DM Mono",
+  'modal.eyebrow':"Περίπτερο Μελών · Περιορισμένη πρόσβαση",'modal.title':"Καλώς ήρθατε <em>πάλι</em>.",'modal.lede':"Τα μέλη μπορούν να συνδεθούν για να δουν tee times, πρόσφατους γύρους, λογαριασμούς και εποχιακές διοργανώσεις.",'modal.email_l':"Email ή αριθμός μέλους",'modal.pass_l':"Κωδικός",'modal.remember':"Να με θυμάσαι σε αυτή τη συσκευή",'modal.forgot':"Ξέχασα;",'modal.submit':"Είσοδος στο περίπτερο",'modal.foot':'Δεν είστε ακόμη μέλος; <a href="#membership" onclick="closeLogin()">Δείτε τις συνδρομές</a>.','modal.disclaimer':"Επίδειξη — οποιαδήποτε στοιχεία ανοίγουν την περιοχή μελών.",
+  'portal.brand_em':"· Περίπτερο Μελών",'portal.signout':"Αποσύνδεση",'portal.kicker':"Καλημέρα · Good morning",'portal.title':'Καλώς ήρθατε, <em><span id="portalFirst">{name}</span></em>.','portal.sub':"Το γήπεδο είναι ανοιχτό. Νοτιοανατολικός άνεμος δώδεκα κόμβων, εικοσιτέσσερις βαθμοί. Τα greens κουρεύτηκαν τα χαράματα· η σημαία του όγδοου είναι πίσω-δεξιά.",
+  'portal.handicap_l':"Handicap",'portal.handicap_sub':"↓ 0,4 από τον Απρίλιο",'portal.rounds_l':"Γύροι, 2026",'portal.rounds_sub':"στόχος 24",'portal.best_l':"Καλύτερη κάρτα",'portal.best_sub':"7 Μαΐου · Medal",'portal.locker_l':"Ντουλάπα",'portal.locker_sub':"δεύτερη σειρά, βόρεια",
+  'portal.tee_h':"Επόμενη ώρα tee",'portal.tee_cta':"Αλλαγή →",'portal.tee_day':"ΣΑΒ",'portal.tee_mon':"ΜΑΪ",'portal.tee_time':"08:42 · 1ο tee",'portal.tee_with':"με τους <b>M. Stathakis</b>, <b>A. Voulgaris</b> και έναν προσκεκλημένο",'portal.tee_btn_guest':"+ Προσκεκλημένος",'portal.tee_btn_cart':"Παραγγελία cart",'portal.tee_btn_cancel':"Ακύρωση",
+  'portal.rounds_h':"Πρόσφατοι γύροι",'portal.rounds_cta':"Όλοι →",'portal.r1_date':"12 Μαΐ",'portal.r2_date':"07 Μαΐ",'portal.r3_date':"28 Απρ",'portal.r4_date':"21 Απρ",'portal.r4_fmt':"Φιλικός",'portal.r5_date':"14 Απρ",
+  'portal.events_h':"Ημερολόγιο · ερχόμενα",'portal.events_cta':"Συμμετοχή →",'portal.ev1_date':"24 Μαΐ",'portal.ev1_name':"Stableford Άνοιξης",'portal.ev2_date':"07 Ιουν",'portal.ev2_name':"Κύπελλο Λίνδου · δύο ημερών",'portal.ev3_date':"21 Ιουν",'portal.ev3_name':"Ημέρα Καπετάνιου",'portal.ev4_date':"05 Ιουλ",'portal.ev4_name':"Τρόπαιο Ανεξαρτησίας",'portal.ev5_date':"14 Σεπ",'portal.ev5_name':"Harradine Salver · 50ή",'status.open':"Ανοιχτό",'status.entered':"Εγγεγραμμένος",'status.invitation':"Με πρόσκληση",
+  'portal.account_h':"Λογαριασμός",'portal.account_cta':"Λογαριασμοί →",'portal.acc_balance_l':"Υπόλοιπο",'portal.acc_balance_v':"420,00 € <em>πιστωτικό</em>",'portal.acc_tier_l':"Βαθμίδα",'portal.acc_tier_v':"Μόνιμο · Έτος 4",'portal.acc_renewed_l':"Ανανέωση",'portal.acc_renewed_v':"14 Ιανουαρίου 2026",'portal.acc_passes_l':"Προσκλήσεις",'portal.acc_passes_v':"3 από 4 διαθέσιμες, Μάιος",'portal.acc_recip_l':"Αμοιβαία πρόσβαση",'portal.acc_recip_v':"Μόνο βαθμίδα Άγκυρα",
+  'portal.cond_h':"Στο γήπεδο σήμερα",'portal.cond_greens_l':"Greens",'portal.cond_greens_v':"Κούρεμα · 3,2 mm · σταθερά",'portal.cond_fairways_l':"Fairways",'portal.cond_fairways_v':"Κούρεμα · 14 mm",'portal.cond_pins_l':"Σημαίες",'portal.cond_pins_v':"Ημέρα 2 · πίσω-δεξιά",'portal.cond_carts_l':"Carts",'portal.cond_carts_v':"Μόνο μονοπάτι &amp; rough",'portal.cond_wind_l':"Άνεμος",'portal.cond_wind_v':"ΝΑ 12 κόμβ., ριπές 17",'portal.cond_note_l':"Σημείωση",'portal.cond_note_v':"Νέα θέση τσουγκράνας, 8ο green",
+  'portal.quick_h':"Γρήγορα",'portal.q1':"Κλείστε μάθημα με τον pro",'portal.q2':"Παραγγελία από το pro shop",'portal.q3':"Κράτηση εστιατορίου",'portal.q4':"Καταχώρηση κάρτας",'portal.q5':"Κατάλογος μελών",'portal.q6':"Κανονισμός &amp; ετικέτα",'portal.foot_last':"Τελευταία σύνδεση: 11 Μαΐου, 19:04 · Ρόδος"
+};
+
+T.de = {
+  'nav.setting':"Lage",'nav.course':"Platz",'nav.round':"Die Runde",'nav.services':"Service",'nav.membership':"Mitgliedschaft",'nav.patrons':"Förderer",'nav.visit':"Besuch",'nav.members':"Mitglieder",'nav.reserve':"Tee buchen",
+  'hero.eyebrow_b':"Ostküste, Rhodos",'hero.line1':"Afandou",'hero.line2':'Am <span class="amp">Ägäischen</span> Meer','hero.sub':"Ein achtzehn Loch umfassender Meisterschaftsplatz oberhalb der <em>Bucht von Afandou</em> — einen kurzen Spaziergang vom Tempel der Athena und zweiundzwanzig Küstenkilometer vom Stadttor von Rhodos.",'hero.by':"Entworfen von <b>Donald Harradine</b>",'hero.specs':"Par <b>73</b> · <b>6.800</b> Yds",'hero.scroll':"Scrollen",'hero.fig_caption':"ABB. I — Bucht von Afandou, Blick nach Süden",
+  'stats.par_l':"Par",'stats.par_sub':"Meisterschaft",'stats.yds_l':"Länge",'stats.yds_sub':"von den hinteren Abschlägen",'stats.holes_l':"Löcher",'stats.holes_sub':"eine ganze Runde",'stats.opened_l':"Eröffnet",'stats.opened_sub':"Mai, von Donald Harradine",'stats.season_l':"Saison",'stats.season_v':"Ganzjährig",'stats.season_sub':"Mediterranes Klima",
+  'ch.setting':"Die Lage",'ch.course':"Der Platz",'ch.round':"Die Runde",'ch.services':"Service",'ch.membership':"Mitgliedschaft",'ch.dome':"Die große blaue Kuppel",'ch.visit':"Besuch",'ch.patrons':"Förderer",
+  'setting.quote':'<span class="dash">—</span> Hoch über der weiten Bucht von <em>Afandou</em>, an der Straße nach Lindos, zieht sich der Platz ostwärts dem <em>Tempel der Athena</em> entgegen und der großen blauen Kuppel der Ägäis.','setting.body1':"Zweiundzwanzig Kilometer von der Stadt Rhodos entfernt breitet sich der Meisterschaftsplatz von Afandou auf einer großzügigen Küstenebene zwischen den Hügeln des Hinterlandes und der felsigen Uferlinie aus. Der Platz ist ganzjährig geöffnet und seine taktische Gestaltung gilt vielen als die gelungenste Golfarchitektur des Dodekanes.",'setting.body2':"Im Süden die Silhouette von Lindos, im Norden die Straße zurück nach Rhodos-Stadt — und unmittelbar unterhalb des achten Abschlags fällt die Küste zum Meer hin ab.",
+  'course.h2':"Bäume, Fairways <em>und Greens</em> — mit verschiedenen Gräsern bepflanzt, damit sie ganzjährig grün bleiben.",'course.p1':"Donald Harradine, der englisch-schweizerische Architekt, dessen Plätze vom Tessin bis zur Algarve reichen, eröffnete Afandou im Mai 1973. Eine sorgfältig gewählte Mischung verschiedener Grasarten hält Fairway und Green durch jeden Monat des Jahres auf Rhodos in voller Farbe.",'course.p2':"Die taktischen Merkmale des Layouts wurden gezeichnet, um <em>gute Ergebnisse herauszufordern</em> — Amateure wie Professionals gleichermaßen — ohne den Gast je zu bestrafen.",
+  'course.architect_l':"Architekt",'course.opened_l':"Eröffnet",'course.opened_v':"Mai <em>1973</em>",'course.config_l':"Konfiguration",'course.config_v':"Eine 18-Loch-Runde",'course.length_l':"Gesamtlänge",'course.length_v':"6.800 <em>Yds</em>",'course.standard_l':"Niveau",'course.standard_v':"Meisterschaft",'course.condition_l':"Zustand",'course.condition_v':"Ganzjährig geöffnet",'course.diagram_caption':"Schemadarstellung — Par 4, Dogleg rechts",
+  'round.h2':"Achtzehn Löcher, <em>zwei Runden zu je neun</em>, mit Rückkehr zum Klubhaus unter den Olivenbäumen.",'round.note':"Signature-Löcher sind in Terrakotta hervorgehoben. Eine vollständige Yardage-Karte erhalten Sie im Pro-Shop.",'round.key_sig':"Signature-Loch",'round.key_hover':"Mit der Maus für eine Notiz",'round.key_yards':"Yardages Richtwerte ab den weißen Abschlägen",'round.par_label':"Par",'round.yds_label':"YDS",
+  'svc.caddy_h':"Caddy-<em>Service</em>",'svc.caddy_p':"Erfahrene Caddies aus dem Dorf, mit feiner Kenntnis jeder Linie, jedes Lay-ups und der vorherrschenden Brise auf dem Gelände.",'svc.carts_h':"Carts <em>&amp; Trolleys</em>",'svc.carts_p':"Elektrocarts und Handtrolleys gegen moderate Gebühr im Pro-Shop. In der Hochsaison empfiehlt sich eine Vorbestellung.",'svc.clubs_h':"Schläger <em>&amp; Bälle</em>",'svc.clubs_p':"Eine vollständige Auswahl an Leihschlägern in Herren- und Damen-Anpassungen, dazu Übungsbälle für die Range unterhalb des Klubhauses.",'svc.tuition_h':"Unterricht",'svc.tuition_p':"Einzel- und Gruppenunterricht mit dem Resident-Pro des Clubs — inklusive Short-Game-Clinics und Spielstunden auf dem Platz.",
+  'mem.h2':"Eine kleine Gemeinschaft von <em>ansässigen &amp; gastierenden Spielern</em>, an die Bucht gebunden durch eine lange, stille Liebe zum Spiel.",'mem.lede':"Drei Stufen, jede mit eigenen Privilegien und Pflichten. Neue Bewerbungen werden vom Klubsekretär geprüft und bei der saisonalen Mitgliederversammlung im Februar und im September behandelt.",
+  'mem.t1_name':"Die Besucherkarte",'mem.t1_tag':"Jahres-Pass für Besucher",'mem.t1_l1':"Zwölf Runden pro Kalenderjahr",'mem.t1_l2':"Vorausbuchung bis zu vierzehn Tage",'mem.t1_l3':"Mitgliederpreise für Unterricht &amp; Verleih",'mem.t1_l4':"Ein Gast pro Runde zum Mitgliederpreis",'mem.t1_l5':"Nutzung von Klubhaus &amp; Spind am Spieltag",'mem.t1_price':"Auf Anfrage",
+  'mem.t2_name':"Resident",'mem.t2_tag':"Vollmitgliedschaft auf ein Jahr",'mem.t2_l1':"Unbegrenztes Spiel, jeden Tag des Jahres",'mem.t2_l2':"Persönlicher Spind im Klubhaus",'mem.t2_l3':"Vier Gästekarten monatlich",'mem.t2_l4':"Handicap-Verwaltung &amp; Turniere",'mem.t2_l5':"Mitglieder-Lounge, Restaurant &amp; Terrasse",'mem.t2_l6':"Vorrang bei Turniermeldungen",'mem.t2_price':"Auf Anfrage",'mem.t2_badge':"Am häufigsten gewählt",
+  'mem.t3_name':"Anker",'mem.t3_tag':"Fünfjährige Gründungsmitgliedschaft",'mem.t3_l1':"Alle Resident-Privilegien, für fünf Jahre",'mem.t3_l2':"Reziprokes Spiel im mediterranen Netzwerk",'mem.t3_l3':"Persönlicher Aufbewahrungsplatz im Pavillon",'mem.t3_l4':"Ein Platz an der Gründertafel",'mem.t3_l5':"Jährlicher Prospekt &amp; Handbuch",'mem.t3_l6':"Zwei übertragbare Gästekarten pro Jahr",'mem.t3_price':"Auf Einladung",
+  'mem.apply_h_left':"So bewerben Sie sich",'mem.apply_p1':"Bewerbungen für Resident und Anker erfordern den Nachweis regelmäßigen Spiels und ein aktuelles Handicap, dazu einen Vorschlagenden und einen Zweitbürgen aus der bestehenden Mitgliedschaft. Es folgt ein kurzes Gespräch mit dem Sekretär; die Aufnahme wird auf der saisonalen Versammlung entschieden.",'mem.apply_p2':"Die Besucherkarte steht allen Golfern in gutem Ansehen offen und wird umgehend ausgestellt.",'mem.apply_h_right':"Reziproke Zugänge",'mem.apply_p3':"Anker-Mitglieder genießen reziproke Vereinbarungen mit einem kuratierten Netzwerk von Klubs im östlichen Mittelmeerraum — Griechenland, Zypern, Adria und Algarve. Programm und Kontakte stehen im Mitgliederhandbuch und werden jeden Februar aktualisiert.",'mem.apply_cta':"Prospekt anfordern",
+  'dome.quote':'Die große blaue Kuppel <em>der Ägäis</em> wölbt sich vom ersten Abschlag bis zum achtzehnten Grün über den Platz — im Frühling <em>strahlend</em>, im Sommer warm, im Winter mild und klar.<sup>*</sup>','dome.spring_l':"Frühling · Mär–Mai",'dome.spring_v':"Wildblumen entlang des Roughs; die Fairways sind am <em>grünsten</em>.",'dome.summer_l':"Sommer · Jun–Sep",'dome.summer_v':"Trocken, hell, Brise vom Meer; Abschlag am <em>frühen Morgen</em>.",'dome.winter_l':"Winter · Dez–Feb",'dome.winter_v':"10–18 °C. <em>Still</em>, mit dem Platz für sich allein.",
+  'visit.h2':"Der Platz liegt <em>zweiundzwanzig Kilometer</em> von den Stadttoren von Rhodos entfernt.",'visit.addr_l':"Adresse",'visit.addr_v':"Afandou Golf Course<br/>85103 Rhodos, Griechenland",'visit.contact_l':"Telefon &amp; E-Mail",'visit.byroad_l':"Mit dem Auto ab",'visit.byroad_v':"Rhodos-Stadt <em>— 22 km</em><br/>Flughafen Diagoras <em>— 30 km</em><br/>Lindos <em>— 28 km</em>",'visit.byair_l':"Mit dem Flugzeug",'visit.byair_v':"Tägliche Flüge nach Rhodos ab Athen mit Aegean. Saisonale europäische Charter direkt zum Diagoras.",'visit.map_legend':"Rhodos — Ostküste · Maßstab annähernd",'visit.rhodes_town':"Rhodos-Stadt",'visit.afandou':"Afandou ●",'visit.lindos':"Lindos",
+  'pat.h2':"Freunde der Bucht — <em>eine kleine Konstellation</em> von Häusern, die den Platz erhalten, wie er ist und wie er stets war.",'pat.lede':"Der Club wird von einer sorgfältig zusammengestellten Liste von Hauptpartnern, Förderern und Lieferanten getragen — einer langen Verbindung mit Häusern, die den Sinn für Ort, Saison und Handwerk teilen.",'pat.tier1_label':"Hauptpartner",'pat.tier2_label':"Förderer",'pat.tier3_label':"Lieferanten",
+  'pat.p1_sub':"Brenner, Athen seit 1898",'pat.p2_sub':"Weine aus Drama",'pat.p3_sub':"Uhren &amp; Instrumente",'pat.p4_sub':"Kaltgepresst, Lindos",'pat.p5_sub':"Hotels der Inseln",'pat.p6_sub':"Yacht-Takelmeister seit 1962",'pat.p7_sub':"Golf-Akademien",
+  'pat.aside_h':"Partner werden",'pat.aside_p':"Partnerschaftsanfragen bearbeitet der Klubsekretär. Wir arbeiten pro Saison mit wenigen Häusern zusammen — zu Bedingungen, die das Anwesen und die Privatsphäre unserer Mitglieder achten.",'pat.aside_cta':"An den Sekretär schreiben",
+  'cta.lead':"Tee-Zeiten ab <em>Sonnenaufgang</em>. Greenfees, Verleih und Unterricht <em>auf Anfrage</em>.",'cta.btn_reserve':"Tee buchen",'cta.btn_call':"Pro-Shop anrufen",
+  'foot.brand_em':"an der Ägäis.",'foot.h_course':"Platz",'foot.h_visit':"Besuch",'foot.find_us':"Standort",'foot.l_reserve':"Buchen",'foot.h_letters':"Briefe aus der Bucht",'foot.news_placeholder':"Ihre E-Mail-Adresse",'foot.news_button':"Abonnieren →",'foot.news_thanks':"Danke ✓",'foot.news_note':"Saisonale Notizen, Wetter und ein paar Worte aus dem Pro-Shop. Viermal jährlich.",'foot.credit':"Gestaltet auf Meereshöhe · Gesetzt in Fraunces, Newsreader &amp; DM Mono",
+  'modal.eyebrow':"Mitglieder-Pavillon · Zugang beschränkt",'modal.title':"<em>Willkommen</em> zurück.",'modal.lede':"Mitglieder können sich anmelden, um Tee-Zeiten, jüngste Runden, Abrechnungen und saisonale Turniere einzusehen.",'modal.email_l':"Mitglieds-E-Mail oder -Nummer",'modal.pass_l':"Passwort",'modal.remember':"Dieses Gerät merken",'modal.forgot':"Vergessen?",'modal.submit':"In den Pavillon",'modal.foot':'Noch kein Mitglied? <a href="#membership" onclick="closeLogin()">Über die Mitgliedschaft lesen</a>.','modal.disclaimer':"Nur zur Demonstration — beliebige Zugangsdaten öffnen den Mitgliederbereich.",
+  'portal.brand_em':"· Mitglieder-Pavillon",'portal.signout':"Abmelden",'portal.kicker':"Καλημέρα · Guten Morgen",'portal.title':'Willkommen zurück, <em><span id="portalFirst">{name}</span></em>.','portal.sub':"Der Platz ist offen. Südost zwölf Knoten, vierundzwanzig Grad. Die Greens wurden im Morgengrauen gemäht; die achte Fahne steht hinten rechts.",
+  'portal.handicap_l':"Handicap",'portal.handicap_sub':"↓ 0,4 seit April",'portal.rounds_l':"Runden, 2026",'portal.rounds_sub':"auf Kurs für 24",'portal.best_l':"Beste Karte",'portal.best_sub':"7. Mai · Medal",'portal.locker_l':"Spind",'portal.locker_sub':"zweite Reihe, Nord",
+  'portal.tee_h':"Nächste Tee-Zeit",'portal.tee_cta':"Umbuchen →",'portal.tee_day':"SA",'portal.tee_mon':"MAI",'portal.tee_time':"08:42 · Abschlag 1",'portal.tee_with':"mit <b>M. Stathakis</b>, <b>A. Voulgaris</b> &amp; einem Gast",'portal.tee_btn_guest':"Gast hinzufügen",'portal.tee_btn_cart':"Cart bestellen",'portal.tee_btn_cancel':"Stornieren",
+  'portal.rounds_h':"Letzte Runden",'portal.rounds_cta':"Alle ansehen →",'portal.r1_date':"12. Mai",'portal.r2_date':"07. Mai",'portal.r3_date':"28. Apr",'portal.r4_date':"21. Apr",'portal.r4_fmt':"Locker",'portal.r5_date':"14. Apr",
+  'portal.events_h':"Termine · bevorstehend",'portal.events_cta':"Anmelden →",'portal.ev1_date':"24. Mai",'portal.ev1_name':"Frühlings-Stableford",'portal.ev2_date':"07. Jun",'portal.ev2_name':"Lindos Cup · zweitägig",'portal.ev3_date':"21. Jun",'portal.ev3_name':"Captain's Day",'portal.ev4_date':"05. Jul",'portal.ev4_name':"Trophäe der griechischen Unabhängigkeit",'portal.ev5_date':"14. Sep",'portal.ev5_name':"Harradine Salver · 50.",'status.open':"Offen",'status.entered':"Angemeldet",'status.invitation':"Auf Einladung",
+  'portal.account_h':"Konto",'portal.account_cta':"Abrechnungen →",'portal.acc_balance_l':"Saldo",'portal.acc_balance_v':"420,00 € <em>Guthaben</em>",'portal.acc_tier_l':"Stufe",'portal.acc_tier_v':"Resident · Jahr 4",'portal.acc_renewed_l':"Erneuert",'portal.acc_renewed_v':"14. Januar 2026",'portal.acc_passes_l':"Gästekarten",'portal.acc_passes_v':"3 von 4 verfügbar, Mai",'portal.acc_recip_l':"Reziproke Zugänge",'portal.acc_recip_v':"Nur Anker-Stufe",
+  'portal.cond_h':"Auf dem Platz heute",'portal.cond_greens_l':"Greens",'portal.cond_greens_v':"Geschnitten · 3,2 mm · fest, true",'portal.cond_fairways_l':"Fairways",'portal.cond_fairways_v':"Geschnitten · 14 mm",'portal.cond_pins_l':"Fahnen",'portal.cond_pins_v':"Tag 2 · hinten-rechts",'portal.cond_carts_l':"Carts",'portal.cond_carts_v':"Nur Pfad &amp; Rough",'portal.cond_wind_l':"Wind",'portal.cond_wind_v':"SO 12 kt, Böen 17",'portal.cond_note_l':"Hinweis",'portal.cond_note_v':"Neue Position der Harke, 8. Green",
+  'portal.quick_h':"Schnell",'portal.q1':"Stunde beim Pro buchen",'portal.q2':"Im Pro-Shop bestellen",'portal.q3':"Restaurant reservieren",'portal.q4':"Karte einreichen",'portal.q5':"Mitgliederverzeichnis",'portal.q6':"Hausordnung &amp; Etikette",'portal.foot_last':"Letzte Anmeldung: 11. Mai, 19:04 · Rhodos"
+};
+
+T.it = {
+  'nav.setting':"Luogo",'nav.course':"Percorso",'nav.round':"Il Giro",'nav.services':"Servizi",'nav.membership':"Soci",'nav.patrons':"Sostenitori",'nav.visit':"Visita",'nav.members':"Soci",'nav.reserve':"Prenota un tee",
+  'hero.eyebrow_b':"Costa orientale, Rodi",'hero.line1':"Afandou",'hero.line2':'Sull\'<span class="amp">Egeo</span>','hero.sub':"Un campo da campionato a diciotto buche, disteso sopra la <em>baia di Afandou</em>, a pochi passi dal tempio di Atena e a ventidue chilometri di strada costiera dalle porte di Rodi città.",'hero.by':"Progettato da <b>Donald Harradine</b>",'hero.specs':"Par <b>73</b> · <b>6.800</b> yds",'hero.scroll':"Scorri",'hero.fig_caption':"FIG. I — Baia di Afandou, vista a sud",
+  'stats.par_l':"Par",'stats.par_sub':"campionato",'stats.yds_l':"Lunghezza",'stats.yds_sub':"dai tee posteriori",'stats.holes_l':"Buche",'stats.holes_sub':"un giro completo",'stats.opened_l':"Aperto",'stats.opened_sub':"Maggio, da Donald Harradine",'stats.season_l':"Stagione",'stats.season_v':"Tutto l'anno",'stats.season_sub':"Clima mediterraneo",
+  'ch.setting':"Il Luogo",'ch.course':"Il Percorso",'ch.round':"Il Giro",'ch.services':"Servizi",'ch.membership':"Soci",'ch.dome':"La grande cupola azzurra",'ch.visit':"Visita",'ch.patrons':"Sostenitori",
+  'setting.quote':'<span class="dash">—</span> Sopra la lunga curva della <em>baia di Afandou</em>, sulla strada per Lindo, il percorso si distende verso est, verso il <em>tempio di Atena</em> e la grande cupola azzurra dell\'Egeo.','setting.body1':"A ventidue chilometri dalla città di Rodi, il campo da campionato di Afandou occupa una generosa pianura costiera tra le colline dell'entroterra e la costa rocciosa sottostante. Il percorso è aperto tutto l'anno e la sua impostazione tattica è ampiamente considerata la più riuscita opera di architettura golfistica del Dodecaneso.",'setting.body2':"A sud, la silhouette di Lindo; a nord, la strada che torna verso Rodi città; e proprio sotto l'ottavo tee, la costa precipita verso il mare.",
+  'course.h2':"Alberi, fairway <em>e green</em> — disposti con diverse essenze erbose perché restino verdi tutto l'anno.",'course.p1':"Donald Harradine, l'architetto anglo-svizzero i cui campi vanno dal Ticino all'Algarve, inaugurò Afandou nel maggio 1973. Il disegno impiega una scelta accurata di essenze erbose, perché fairway e green mantengano il colore in ogni mese dell'anno rodi.",'course.p2':"Le scelte tattiche del tracciato sono state pensate per <em>sfidare il buon punteggio</em> — per dilettanti e professionisti — senza mai punire l'ospite.",
+  'course.architect_l':"Architetto",'course.opened_l':"Aperto",'course.opened_v':"Maggio <em>1973</em>",'course.config_l':"Configurazione",'course.config_v':"Un giro a 18 buche",'course.length_l':"Lunghezza totale",'course.length_v':"6.800 <em>yds</em>",'course.standard_l':"Livello",'course.standard_v':"Campionato",'course.condition_l':"Apertura",'course.condition_v':"Aperto tutto l'anno",'course.diagram_caption':"Schema indicativo — par 4, dogleg destro",
+  'round.h2':"Diciotto buche, <em>due giri di nove</em>, che riconducono alla clubhouse sotto gli ulivi.",'round.note':"Le buche emblematiche sono evidenziate in terracotta. La scheda completa delle yardage si trova al pro shop.",'round.key_sig':"Buca emblematica",'round.key_hover':"Passa sopra per una nota",'round.key_yards':"Yardage indicative dai tee bianchi",'round.par_label':"Par",'round.yds_label':"YDS",
+  'svc.caddy_h':"Servizio <em>caddy</em>",'svc.caddy_p':"Caddy esperti del villaggio, con conoscenza intima di ogni linea, ogni lay-up e del vento dominante sul percorso.",'svc.carts_h':"Cart <em>&amp; trolley</em>",'svc.carts_p':"Cart elettrici e trolley manuali a noleggio moderato dal pro shop. Si consiglia la prenotazione in alta stagione.",'svc.clubs_h':"Bastoni <em>&amp; palline</em>",'svc.clubs_p':"Una gamma completa di bastoni a noleggio nelle versioni uomo e donna, e palline da pratica per il range sotto la clubhouse.",'svc.tuition_h':"Lezioni",'svc.tuition_p':"Lezioni private e di gruppo con il professionista del club — comprese clinic di short game e lezioni di gioco sul percorso.",
+  'mem.h2':"Una piccola comunità di <em>giocatori residenti &amp; di passaggio</em>, legata alla baia da un lungo e silenzioso amore per il gioco.",'mem.lede':"Tre livelli, ciascuno con i propri privilegi e doveri. Le nuove domande sono esaminate dal segretario del circolo e discusse nell'assemblea stagionale dei soci, in febbraio e in settembre.",
+  'mem.t1_name':"La Tessera Ospite",'mem.t1_tag':"Passaporto annuale per ospiti",'mem.t1_l1':"Dodici giri per anno solare",'mem.t1_l2':"Prenotazione fino a quattordici giorni in anticipo",'mem.t1_l3':"Tariffe socio per lezioni &amp; noleggi",'mem.t1_l4':"Un ospite per giro al prezzo socio",'mem.t1_l5':"Uso della clubhouse &amp; dell'armadietto in giornata",'mem.t1_price':"Su richiesta",
+  'mem.t2_name':"Residente",'mem.t2_tag':"Tesseramento annuale completo",'mem.t2_l1':"Gioco illimitato, ogni giorno dell'anno",'mem.t2_l2':"Armadietto personale in clubhouse",'mem.t2_l3':"Quattro inviti mensili per ospiti",'mem.t2_l4':"Gestione del handicap &amp; tornei",'mem.t2_l5':"Salotto soci, ristorante &amp; terrazza",'mem.t2_l6':"Priorità nelle iscrizioni alle gare",'mem.t2_price':"Su richiesta",'mem.t2_badge':"Più scelto",
+  'mem.t3_name':"Áncora",'mem.t3_tag':"Tesseramento fondatore di cinque anni",'mem.t3_l1':"Tutti i privilegi Residente per cinque anni",'mem.t3_l2':"Gioco reciproco nella rete mediterranea",'mem.t3_l3':"Custodia nominativa al pavillon",'mem.t3_l4':"Un posto al tavolo dei fondatori",'mem.t3_l5':"Catalogo annuale &amp; manuale",'mem.t3_l6':"Due tessere ospite trasferibili l'anno",'mem.t3_price':"Su invito",
+  'mem.apply_h_left':"Come fare domanda",'mem.apply_p1':"Le domande per Residente e Áncora richiedono la dimostrazione di gioco regolare e un handicap aggiornato, oltre a un proponente e un secondante tra i soci. Segue un breve colloquio con il segretario, e la domanda è discussa nell'assemblea stagionale.",'mem.apply_p2':"La Tessera Ospite è aperta a tutti i giocatori in regola e viene rilasciata a stretto giro.",'mem.apply_h_right':"Accesso reciproco",'mem.apply_p3':"I soci Áncora godono di accordi reciproci con una rete selezionata di circoli nel Mediterraneo orientale — Grecia, Cipro, costa adriatica e Algarve. Il programma e i contatti correnti sono nel manuale dei soci, aggiornato ogni febbraio.",'mem.apply_cta':"Richiedi il catalogo",
+  'dome.quote':'La grande cupola azzurra <em>dell\'Egeo</em> si inarca sul percorso dal primo tee al diciottesimo green — <em>vibrante</em> in primavera, calda d\'estate, mite e luminosa d\'inverno.<sup>*</sup>','dome.spring_l':"Primavera · Mar–Mag",'dome.spring_v':"Fiori di campo lungo il rough; i fairway sono al <em>massimo del verde</em>.",'dome.summer_l':"Estate · Giu–Set",'dome.summer_v':"Asciutto, luminoso, brezza dal mare; tee dal <em>primo mattino</em>.",'dome.winter_l':"Inverno · Dic–Feb",'dome.winter_v':"10–18 °C. <em>Tranquillità</em>, con il percorso tutto per sé.",
+  'visit.h2':"Il percorso si trova a <em>ventidue chilometri</em> dalle porte di Rodi città.",'visit.addr_l':"Indirizzo",'visit.addr_v':"Afandou Golf Course<br/>85103 Rodi, Grecia",'visit.contact_l':"Telefono &amp; Email",'visit.byroad_l':"In auto da",'visit.byroad_v':"Rodi città <em>— 22 km</em><br/>Aeroporto Diagoras <em>— 30 km</em><br/>Lindo <em>— 28 km</em>",'visit.byair_l':"In aereo",'visit.byair_v':"Voli giornalieri per Rodi da Atene con Aegean. Charter europei stagionali diretti a Diagoras.",'visit.map_legend':"Rodi — costa orientale · scala approssimativa",'visit.rhodes_town':"Rodi città",'visit.afandou':"Afandou ●",'visit.lindos':"Lindo",
+  'pat.h2':"Amici della baia — <em>una piccola costellazione</em> di case che mantengono il percorso come è, e come è sempre stato.",'pat.lede':"Il circolo è sostenuto da una lista accuratamente scelta di partner principali, sostenitori e fornitori — un'associazione di lungo corso con case che condividono il senso del luogo, della stagione e del mestiere.",'pat.tier1_label':"Partner principali",'pat.tier2_label':"Sostenitori",'pat.tier3_label':"Fornitori",
+  'pat.p1_sub':"Distillatori, Atene dal 1898",'pat.p2_sub':"Vini di Drama",'pat.p3_sub':"Orologi &amp; strumenti",'pat.p4_sub':"Spremitura a freddo, Lindo",'pat.p5_sub':"Alberghi delle isole",'pat.p6_sub':"Velai dal 1962",'pat.p7_sub':"Accademie di golf",
+  'pat.aside_h':"Diventare partner",'pat.aside_p':"Le richieste di partnership sono gestite dal segretario del circolo. Collaboriamo con poche case ogni stagione, su termini che rispettano la proprietà e la privacy dei soci.",'pat.aside_cta':"Scrivi al segretario",
+  'cta.lead':"Tee time dall'<em>alba</em>. Greenfee, noleggio e lezioni <em>su richiesta</em>.",'cta.btn_reserve':"Prenota un tee",'cta.btn_call':"Chiama il pro shop",
+  'foot.brand_em':"sull'Egeo.",'foot.h_course':"Percorso",'foot.h_visit':"Visita",'foot.find_us':"Come trovarci",'foot.l_reserve':"Prenota",'foot.h_letters':"Lettere dalla baia",'foot.news_placeholder':"Il tuo indirizzo email",'foot.news_button':"Iscriviti →",'foot.news_thanks':"Grazie ✓",'foot.news_note':"Note di stagione, meteo e poche parole dal pro shop. Quattro volte l'anno.",'foot.credit':"Disegnato al livello del mare · Composto in Fraunces, Newsreader &amp; DM Mono",
+  'modal.eyebrow':"Padiglione Soci · Riservato",'modal.title':"<em>Bentornati</em>.",'modal.lede':"I soci possono accedere per vedere tee time, giri recenti, estratti conto e gare di stagione.",'modal.email_l':"Email o numero di socio",'modal.pass_l':"Password",'modal.remember':"Ricorda questo dispositivo",'modal.forgot':"Dimenticato?",'modal.submit':"Entra nel padiglione",'modal.foot':'Non sei ancora socio? <a href="#membership" onclick="closeLogin()">Scopri come iscriverti</a>.','modal.disclaimer':"Solo dimostrativo — qualsiasi credenziale apre l'area soci.",
+  'portal.brand_em':"· Padiglione Soci",'portal.signout':"Esci",'portal.kicker':"Καλημέρα · Buongiorno",'portal.title':'Bentornato, <em><span id="portalFirst">{name}</span></em>.','portal.sub':"Il percorso è aperto. Sud-est dodici nodi, ventiquattro gradi. I green sono stati rasati all'alba; la bandiera della 8 è dietro a destra.",
+  'portal.handicap_l':"Handicap",'portal.handicap_sub':"↓ 0,4 da aprile",'portal.rounds_l':"Giri, 2026",'portal.rounds_sub':"in linea per 24",'portal.best_l':"Miglior score",'portal.best_sub':"7 maggio · Medal",'portal.locker_l':"Armadietto",'portal.locker_sub':"seconda fila, nord",
+  'portal.tee_h':"Prossimo tee time",'portal.tee_cta':"Sposta →",'portal.tee_day':"SAB",'portal.tee_mon':"MAG",'portal.tee_time':"08:42 · Tee 1",'portal.tee_with':"con <b>M. Stathakis</b>, <b>A. Voulgaris</b> e un ospite",'portal.tee_btn_guest':"Aggiungi ospite",'portal.tee_btn_cart':"Richiedi cart",'portal.tee_btn_cancel':"Annulla",
+  'portal.rounds_h':"Giri recenti",'portal.rounds_cta':"Tutti →",'portal.r1_date':"12 mag",'portal.r2_date':"07 mag",'portal.r3_date':"28 apr",'portal.r4_date':"21 apr",'portal.r4_fmt':"Amichevole",'portal.r5_date':"14 apr",
+  'portal.events_h':"Calendario · in arrivo",'portal.events_cta':"Iscriviti →",'portal.ev1_date':"24 mag",'portal.ev1_name':"Stableford di Primavera",'portal.ev2_date':"07 giu",'portal.ev2_name':"Coppa di Lindo · due giorni",'portal.ev3_date':"21 giu",'portal.ev3_name':"Giornata del Capitano",'portal.ev4_date':"05 lug",'portal.ev4_name':"Trofeo dell'Indipendenza Greca",'portal.ev5_date':"14 set",'portal.ev5_name':"Coppa Harradine · 50ª",'status.open':"Aperto",'status.entered':"Iscritto",'status.invitation':"Su invito",
+  'portal.account_h':"Account",'portal.account_cta':"Estratti conto →",'portal.acc_balance_l':"Saldo",'portal.acc_balance_v':"420,00 € <em>a credito</em>",'portal.acc_tier_l':"Livello",'portal.acc_tier_v':"Residente · Anno 4",'portal.acc_renewed_l':"Rinnovato",'portal.acc_renewed_v':"14 gennaio 2026",'portal.acc_passes_l':"Inviti",'portal.acc_passes_v':"3 di 4 disponibili, maggio",'portal.acc_recip_l':"Accesso reciproco",'portal.acc_recip_v':"Solo livello Áncora",
+  'portal.cond_h':"Sul percorso oggi",'portal.cond_greens_l':"Green",'portal.cond_greens_v':"Tagliato · 3,2 mm · fermi, true",'portal.cond_fairways_l':"Fairway",'portal.cond_fairways_v':"Tagliato · 14 mm",'portal.cond_pins_l':"Bandiere",'portal.cond_pins_v':"Giorno 2 · dietro-destra",'portal.cond_carts_l':"Cart",'portal.cond_carts_v':"Solo sentiero &amp; rough",'portal.cond_wind_l':"Vento",'portal.cond_wind_v':"SE 12 nodi, raffiche 17",'portal.cond_note_l':"Nota",'portal.cond_note_v':"Nuova posizione rastrello, 8° green",
+  'portal.quick_h':"Rapido",'portal.q1':"Prenota una lezione",'portal.q2':"Ordina dal pro shop",'portal.q3':"Prenota il ristorante",'portal.q4':"Inserisci una scheda",'portal.q5':"Elenco soci",'portal.q6':"Regolamento &amp; galateo",'portal.foot_last':"Ultimo accesso: 11 maggio, 19:04 · Rodi"
+};
+
+T.es = {
+  'nav.setting':"Entorno",'nav.course':"Campo",'nav.round':"La Ronda",'nav.services':"Servicios",'nav.membership':"Socios",'nav.patrons':"Patrocinadores",'nav.visit':"Visita",'nav.members':"Socios",'nav.reserve':"Reservar salida",
+  'hero.eyebrow_b':"Costa oriental, Rodas",'hero.line1':"Afandou",'hero.line2':'Junto al <span class="amp">Egeo</span>','hero.sub':"Un campo de campeonato de dieciocho hoyos sobre la <em>bahía de Afandou</em>, a pocos pasos del templo de Atenea y a veintidós kilómetros de costa de las puertas de Rodas.",'hero.by':"Diseñado por <b>Donald Harradine</b>",'hero.specs':"Par <b>73</b> · <b>6.800</b> yds",'hero.scroll':"Bajar",'hero.fig_caption':"FIG. I — Bahía de Afandou, vista al sur",
+  'stats.par_l':"Par",'stats.par_sub':"campeonato",'stats.yds_l':"Yardas",'stats.yds_sub':"desde tees atrás",'stats.holes_l':"Hoyos",'stats.holes_sub':"una vuelta completa",'stats.opened_l':"Inaugurado",'stats.opened_sub':"Mayo, por Donald Harradine",'stats.season_l':"Temporada",'stats.season_v':"Todo el año",'stats.season_sub':"Clima mediterráneo",
+  'ch.setting':"El Entorno",'ch.course':"El Campo",'ch.round':"La Ronda",'ch.services':"Servicios",'ch.membership':"Socios",'ch.dome':"La gran bóveda azul",'ch.visit':"Visita",'ch.patrons':"Patrocinadores",
+  'setting.quote':'<span class="dash">—</span> Sobre la larga curva de la <em>bahía de Afandou</em>, camino de Lindos, el campo se extiende hacia el este, hacia el <em>templo de Atenea</em> y la gran bóveda azul del Egeo.','setting.body1':"A veintidós kilómetros de la ciudad de Rodas, el campo de campeonato de Afandou ocupa una generosa llanura costera entre las colinas del interior y la rocosa orilla del mar. Permanece abierto todo el año y su trazado táctico se considera la obra de arquitectura de golf más lograda del Dodecaneso.",'setting.body2':"Al sur, la silueta de Lindos; al norte, la carretera de regreso a la ciudad de Rodas; y justo bajo el octavo tee, la costa cae hacia el mar.",
+  'course.h2':"Árboles, calles <em>y greens</em>: sembrados con distintas hierbas para mantenerse verdes durante todo el año.",'course.p1':"Donald Harradine, el arquitecto anglo-suizo cuyos campos van del Tesino al Algarve, inauguró Afandou en mayo de 1973. Su diseño emplea una cuidadosa mezcla de hierbas para que las calles y los greens conserven el color en cada mes del año rodio.",'course.p2':"Los rasgos tácticos del trazado se dibujaron para <em>retar al buen score</em> — para aficionados y profesionales por igual — sin castigar nunca al jugador visitante.",
+  'course.architect_l':"Arquitecto",'course.opened_l':"Inaugurado",'course.opened_v':"Mayo de <em>1973</em>",'course.config_l':"Configuración",'course.config_v':"Un recorrido de 18 hoyos",'course.length_l':"Longitud total",'course.length_v':"6.800 <em>yds</em>",'course.standard_l':"Categoría",'course.standard_v':"Campeonato",'course.condition_l':"Estado",'course.condition_v':"Abierto todo el año",'course.diagram_caption':"Esquema indicativo — par 4, dogleg derecho",
+  'round.h2':"Dieciocho hoyos, <em>dos vueltas de nueve</em>, que regresan a la casa club bajo los olivos.",'round.note':"Los hoyos emblemáticos aparecen en terracota. La tarjeta de yardas completa está disponible en el pro shop.",'round.key_sig':"Hoyo emblemático",'round.key_hover':"Pasa el cursor para una nota",'round.key_yards':"Yardas indicativas desde tees blancos",'round.par_label':"Par",'round.yds_label':"YDS",
+  'svc.caddy_h':"Servicio de <em>caddy</em>",'svc.caddy_p':"Caddies experimentados del pueblo, con conocimiento íntimo de cada línea, lay-up y brisa dominante del campo.",'svc.carts_h':"Carros <em>&amp; trolleys</em>",'svc.carts_p':"Carros eléctricos y trolleys manuales en alquiler económico desde el pro shop. Reserve con antelación en temporada alta.",'svc.clubs_h':"Palos <em>&amp; bolas</em>",'svc.clubs_p':"Equipo completo de palos de alquiler en versiones de caballero y señora, y bolas de prácticas para el campo de prácticas bajo la casa club.",'svc.tuition_h':"Lecciones",'svc.tuition_p':"Clases privadas y en grupo con el profesional del club, incluidas clínicas de juego corto y lecciones jugando el campo.",
+  'mem.h2':"Una pequeña comunidad de <em>jugadores residentes &amp; visitantes</em>, unida a la bahía por un largo y tranquilo amor al juego.",'mem.lede':"Tres categorías, cada una con sus privilegios y obligaciones. Las nuevas solicitudes las revisa el secretario del club y se consideran en la asamblea estacional de socios, en febrero y septiembre.",
+  'mem.t1_name':"La Tarjeta de Visitante",'mem.t1_tag':"Pasaporte anual para visitantes",'mem.t1_l1':"Doce vueltas por año natural",'mem.t1_l2':"Reserva con hasta catorce días de antelación",'mem.t1_l3':"Tarifas de socio en clases &amp; alquileres",'mem.t1_l4':"Un invitado por ronda al precio de socio",'mem.t1_l5':"Uso de la casa club &amp; taquilla en el día",'mem.t1_price':"A consultar",
+  'mem.t2_name':"Residente",'mem.t2_tag':"Membresía anual completa",'mem.t2_l1':"Juego ilimitado, todos los días del año",'mem.t2_l2':"Taquilla nominal en la casa club",'mem.t2_l3':"Cuatro pases de invitado al mes",'mem.t2_l4':"Gestión de handicap &amp; eventos",'mem.t2_l5':"Salón, comedor &amp; terraza de socios",'mem.t2_l6':"Prioridad en inscripciones a competiciones",'mem.t2_price':"A consultar",'mem.t2_badge':"Más elegido",
+  'mem.t3_name':"Ancla",'mem.t3_tag':"Membresía fundadora de cinco años",'mem.t3_l1':"Todos los privilegios de Residente, durante cinco años",'mem.t3_l2':"Juego recíproco en la red mediterránea",'mem.t3_l3':"Almacenaje nominal en el pabellón",'mem.t3_l4':"Un puesto en la mesa de los fundadores",'mem.t3_l5':"Prospecto &amp; manual anuales",'mem.t3_l6':"Dos tarjetas de invitado transferibles al año",'mem.t3_price':"Por invitación",
+  'mem.apply_h_left':"Cómo solicitar",'mem.apply_p1':"Las solicitudes para Residente y Ancla requieren prueba de juego regular y un handicap actualizado, además de un proponente y un secundante entre los socios. Sigue una breve conversación con el secretario, y la solicitud se examina en la asamblea estacional.",'mem.apply_p2':"La Tarjeta de Visitante está abierta a todos los jugadores en buen estado y se emite a vuelta de correo.",'mem.apply_h_right':"Acceso recíproco",'mem.apply_p3':"Los socios Ancla disfrutan de acuerdos recíprocos con una red selecta de clubes del Mediterráneo oriental — Grecia, Chipre, costa del Adriático y el Algarve. El programa y los contactos vigentes figuran en el manual de socios, actualizado cada febrero.",'mem.apply_cta':"Solicitar prospecto",
+  'dome.quote':'La gran bóveda azul <em>del Egeo</em> se arquea sobre el campo desde el primer tee hasta el green del dieciocho — <em>vibrante</em> en primavera, cálida en verano, suave y luminosa en invierno.<sup>*</sup>','dome.spring_l':"Primavera · Mar–May",'dome.spring_v':"Flores silvestres por el rough; las calles lucen su <em>verde más vivo</em>.",'dome.summer_l':"Verano · Jun–Sep",'dome.summer_v':"Seco, luminoso, brisa del mar; salida desde la <em>primera hora</em>.",'dome.winter_l':"Invierno · Dic–Feb",'dome.winter_v':"10–18 °C. <em>Silencio</em>, con el campo para usted.",
+  'visit.h2':"El campo se halla a <em>veintidós kilómetros</em> de las puertas de Rodas.",'visit.addr_l':"Dirección",'visit.addr_v':"Afandou Golf Course<br/>85103 Rodas, Grecia",'visit.contact_l':"Teléfono &amp; Email",'visit.byroad_l':"En coche desde",'visit.byroad_v':"Ciudad de Rodas <em>— 22 km</em><br/>Aeropuerto Diagoras <em>— 30 km</em><br/>Lindos <em>— 28 km</em>",'visit.byair_l':"En avión",'visit.byair_v':"Vuelos diarios a Rodas desde Atenas con Aegean. Chárteres europeos estacionales directos a Diagoras.",'visit.map_legend':"Rodas — costa oriental · escala aproximada",'visit.rhodes_town':"Ciudad de Rodas",'visit.afandou':"Afandou ●",'visit.lindos':"Lindos",
+  'pat.h2':"Amigos de la bahía — <em>una pequeña constelación</em> de casas que conservan el campo tal como es, y como siempre fue.",'pat.lede':"El club se sostiene gracias a una lista cuidadosamente elegida de socios principales, patrocinadores y proveedores — una asociación de largo recorrido con casas que comparten su sentido del lugar, la temporada y el oficio.",'pat.tier1_label':"Socios principales",'pat.tier2_label':"Patrocinadores",'pat.tier3_label':"Proveedores",
+  'pat.p1_sub':"Destiladores, Atenas desde 1898",'pat.p2_sub':"Vinos de Drama",'pat.p3_sub':"Relojes &amp; instrumentos",'pat.p4_sub':"Prensado en frío, Lindos",'pat.p5_sub':"Hoteles de las islas",'pat.p6_sub':"Aparejadores de yates desde 1962",'pat.p7_sub':"Academias de golf",
+  'pat.aside_h':"Hacerse socio comercial",'pat.aside_p':"Las consultas de patrocinio las gestiona el secretario del club. Cada temporada colaboramos con pocas casas, en términos que respetan el campo y la privacidad de nuestros socios.",'pat.aside_cta':"Escribir al secretario",
+  'cta.lead':"Salidas desde el <em>amanecer</em>. Tarifas, alquiler e instrucción <em>a consultar</em>.",'cta.btn_reserve':"Reservar salida",'cta.btn_call':"Llamar al pro shop",
+  'foot.brand_em':"junto al Egeo.",'foot.h_course':"Campo",'foot.h_visit':"Visita",'foot.find_us':"Cómo llegar",'foot.l_reserve':"Reservar",'foot.h_letters':"Cartas desde la bahía",'foot.news_placeholder':"Su dirección de correo",'foot.news_button':"Suscribir →",'foot.news_thanks':"Gracias ✓",'foot.news_note':"Notas de temporada, meteorología y unas palabras del pro shop. Cuatro veces al año.",'foot.credit':"Diseñado al nivel del mar · Compuesto en Fraunces, Newsreader &amp; DM Mono",
+  'modal.eyebrow':"Pabellón de Socios · Restringido",'modal.title':"<em>Bienvenidos</em> de nuevo.",'modal.lede':"Los socios pueden iniciar sesión para ver salidas, vueltas recientes, extractos y competiciones de temporada.",'modal.email_l':"Email o número de socio",'modal.pass_l':"Contraseña",'modal.remember':"Recordar este dispositivo",'modal.forgot':"¿Olvidó?",'modal.submit':"Entrar al pabellón",'modal.foot':'¿Aún no es socio? <a href="#membership" onclick="closeLogin()">Sobre la membresía</a>.','modal.disclaimer':"Solo demostración — cualquier credencial abre el área de socios.",
+  'portal.brand_em':"· Pabellón de Socios",'portal.signout':"Cerrar sesión",'portal.kicker':"Καλημέρα · Buenos días",'portal.title':'Bienvenido de nuevo, <em><span id="portalFirst">{name}</span></em>.','portal.sub':"El campo está abierto. Sureste doce nudos, veinticuatro grados. Los greens se cortaron al amanecer; la bandera del 8 está atrás a la derecha.",
+  'portal.handicap_l':"Handicap",'portal.handicap_sub':"↓ 0,4 desde abril",'portal.rounds_l':"Vueltas, 2026",'portal.rounds_sub':"en camino a 24",'portal.best_l':"Mejor tarjeta",'portal.best_sub':"7 may · Medal",'portal.locker_l':"Taquilla",'portal.locker_sub':"segunda fila, norte",
+  'portal.tee_h':"Próxima salida",'portal.tee_cta':"Reprogramar →",'portal.tee_day':"SÁB",'portal.tee_mon':"MAY",'portal.tee_time':"08:42 · Tee 1",'portal.tee_with':"con <b>M. Stathakis</b>, <b>A. Voulgaris</b> y un invitado",'portal.tee_btn_guest':"Añadir invitado",'portal.tee_btn_cart':"Pedir carro",'portal.tee_btn_cancel':"Cancelar",
+  'portal.rounds_h':"Vueltas recientes",'portal.rounds_cta':"Ver todas →",'portal.r1_date':"12 may",'portal.r2_date':"07 may",'portal.r3_date':"28 abr",'portal.r4_date':"21 abr",'portal.r4_fmt':"Amistoso",'portal.r5_date':"14 abr",
+  'portal.events_h':"Agenda · próximas",'portal.events_cta':"Inscribirse →",'portal.ev1_date':"24 may",'portal.ev1_name':"Stableford de Primavera",'portal.ev2_date':"07 jun",'portal.ev2_name':"Copa Lindos · dos días",'portal.ev3_date':"21 jun",'portal.ev3_name':"Día del Capitán",'portal.ev4_date':"05 jul",'portal.ev4_name':"Trofeo de la Independencia Griega",'portal.ev5_date':"14 sep",'portal.ev5_name':"Bandeja Harradine · 50ª",'status.open':"Abierto",'status.entered':"Inscrito",'status.invitation':"Por invitación",
+  'portal.account_h':"Cuenta",'portal.account_cta':"Extractos →",'portal.acc_balance_l':"Saldo",'portal.acc_balance_v':"420,00 € <em>a favor</em>",'portal.acc_tier_l':"Categoría",'portal.acc_tier_v':"Residente · Año 4",'portal.acc_renewed_l':"Renovado",'portal.acc_renewed_v':"14 de enero de 2026",'portal.acc_passes_l':"Pases invitado",'portal.acc_passes_v':"3 de 4 disponibles, mayo",'portal.acc_recip_l':"Acceso recíproco",'portal.acc_recip_v':"Solo categoría Ancla",
+  'portal.cond_h':"En el campo hoy",'portal.cond_greens_l':"Greens",'portal.cond_greens_v':"Cortado · 3,2 mm · firmes",'portal.cond_fairways_l':"Calles",'portal.cond_fairways_v':"Cortado · 14 mm",'portal.cond_pins_l':"Banderas",'portal.cond_pins_v':"Día 2 · atrás-derecha",'portal.cond_carts_l':"Carros",'portal.cond_carts_v':"Solo sendero &amp; rough",'portal.cond_wind_l':"Viento",'portal.cond_wind_v':"SE 12 nudos, rachas 17",'portal.cond_note_l':"Nota",'portal.cond_note_v':"Nueva colocación del rastrillo, green 8",
+  'portal.quick_h':"Rápido",'portal.q1':"Reservar una clase",'portal.q2':"Pedir al pro shop",'portal.q3':"Reservar comedor",'portal.q4':"Subir tarjeta",'portal.q5':"Directorio de socios",'portal.q6':"Reglamento &amp; etiqueta",'portal.foot_last':"Último acceso: 11 may, 19:04 · Rodas"
+};
+
+T.fr = {
+  'nav.setting':"Le Site",'nav.course':"Parcours",'nav.round':"Le Tour",'nav.services':"Services",'nav.membership':"Adhésion",'nav.patrons':"Mécènes",'nav.visit':"Visite",'nav.members':"Membres",'nav.reserve':"Réserver un départ",
+  'hero.eyebrow_b':"Côte orientale, Rhodes",'hero.line1':"Afandou",'hero.line2':'Au bord de l\'<span class="amp">Égée</span>','hero.sub':"Un parcours de championnat de dix-huit trous étendu au-dessus de la <em>baie d'Afandou</em>, à quelques pas du temple d'Athéna et à vingt-deux kilomètres de route côtière des portes de la ville de Rhodes.",'hero.by':"Dessiné par <b>Donald Harradine</b>",'hero.specs':"Par <b>73</b> · <b>6 800</b> yds",'hero.scroll':"Défiler",'hero.fig_caption':"FIG. I — Baie d'Afandou, vue au sud",
+  'stats.par_l':"Par",'stats.par_sub':"championnat",'stats.yds_l':"Distance",'stats.yds_sub':"depuis les départs arrière",'stats.holes_l':"Trous",'stats.holes_sub':"un tour complet",'stats.opened_l':"Ouvert",'stats.opened_sub':"Mai, par Donald Harradine",'stats.season_l':"Saison",'stats.season_v':"Toute l'année",'stats.season_sub':"Climat méditerranéen",
+  'ch.setting':"Le Site",'ch.course':"Le Parcours",'ch.round':"Le Tour",'ch.services':"Services",'ch.membership':"Adhésion",'ch.dome':"La grande coupole bleue",'ch.visit':"Visite",'ch.patrons':"Mécènes",
+  'setting.quote':'<span class="dash">—</span> Au-dessus du long arc de la <em>baie d\'Afandou</em>, sur la route de Lindos, le parcours s\'étire vers l\'est, vers le <em>temple d\'Athéna</em> et la grande coupole bleue de l\'Égée.','setting.body1':"À vingt-deux kilomètres de Rhodes, le parcours de championnat d'Afandou s'étend sur une généreuse plaine côtière, entre les collines de l'arrière-pays et le littoral rocheux. Ouvert toute l'année, son tracé tactique est largement considéré comme la plus aboutie des architectures golfiques du Dodécanèse.",'setting.body2':"Au sud, la silhouette de Lindos ; au nord, la route qui revient vers la ville de Rhodes ; et juste sous le huitième départ, la côte tombe vers la mer.",
+  'course.h2':"Arbres, fairways <em>et greens</em> — semés de plusieurs herbes pour rester verts toute l'année.",'course.p1':"Donald Harradine, l'architecte anglo-suisse dont les parcours vont du Tessin à l'Algarve, inaugura Afandou en mai 1973. Le tracé repose sur un mélange soigneusement choisi d'espèces d'herbes, afin que fairway et green conservent leur couleur en toute saison rhodienne.",'course.p2':"Les éléments tactiques du tracé sont dessinés pour <em>défier la bonne carte</em> — amateurs comme professionnels — sans jamais punir le golfeur de passage.",
+  'course.architect_l':"Architecte",'course.opened_l':"Ouvert",'course.opened_v':"Mai <em>1973</em>",'course.config_l':"Configuration",'course.config_v':"Un parcours de 18 trous",'course.length_l':"Longueur totale",'course.length_v':"6 800 <em>yds</em>",'course.standard_l':"Catégorie",'course.standard_v':"Championnat",'course.condition_l':"Période",'course.condition_v':"Ouvert toute l'année",'course.diagram_caption':"Schéma indicatif — par 4, dogleg à droite",
+  'round.h2':"Dix-huit trous, <em>deux boucles de neuf</em>, qui ramènent au clubhouse sous les oliviers.",'round.note':"Les trous emblématiques sont signalés en terre cuite. La carte complète des yardages se trouve au pro shop.",'round.key_sig':"Trou emblématique",'round.key_hover':"Survolez pour une note",'round.key_yards':"Yardages indicatifs depuis les départs blancs",'round.par_label':"Par",'round.yds_label':"YDS",
+  'svc.caddy_h':"Service de <em>caddy</em>",'svc.caddy_p':"Caddies expérimentés du village, avec une connaissance intime de chaque ligne, lay-up et brise dominante du parcours.",'svc.carts_h':"Voiturettes <em>&amp; chariots</em>",'svc.carts_p':"Voiturettes électriques et chariots manuels en location modérée au pro shop. Réservation conseillée en haute saison.",'svc.clubs_h':"Clubs <em>&amp; balles</em>",'svc.clubs_p':"Gamme complète de clubs de location pour hommes et dames, ainsi que des balles d'entraînement pour le practice en contrebas du clubhouse.",'svc.tuition_h':"Cours",'svc.tuition_p':"Leçons particulières et collectives avec le professionnel résident du club, y compris cliniques de petit jeu et leçons en parcours.",
+  'mem.h2':"Une petite communauté de <em>joueurs résidents &amp; de passage</em>, liée à la baie par un long et tranquille amour du jeu.",'mem.lede':"Trois catégories, chacune avec ses propres privilèges et obligations. Les nouvelles candidatures sont examinées par le secrétaire du club et étudiées lors de l'assemblée saisonnière des membres, en février et septembre.",
+  'mem.t1_name':"La Carte Visiteur",'mem.t1_tag':"Passeport annuel pour visiteur",'mem.t1_l1':"Douze parcours par année civile",'mem.t1_l2':"Réservation jusqu'à quatorze jours à l'avance",'mem.t1_l3':"Tarifs membre sur leçons &amp; locations",'mem.t1_l4':"Un invité par parcours au tarif membre",'mem.t1_l5':"Accès au clubhouse &amp; au casier le jour même",'mem.t1_price':"Sur demande",
+  'mem.t2_name':"Résident",'mem.t2_tag':"Adhésion annuelle complète",'mem.t2_l1':"Jeu illimité, tous les jours de l'année",'mem.t2_l2':"Casier nominatif au clubhouse",'mem.t2_l3':"Quatre invitations mensuelles",'mem.t2_l4':"Gestion de l'index &amp; événements",'mem.t2_l5':"Salon membres, restaurant &amp; terrasse",'mem.t2_l6':"Priorité d'inscription aux compétitions",'mem.t2_price':"Sur demande",'mem.t2_badge':"Le plus choisi",
+  'mem.t3_name':"Ancre",'mem.t3_tag':"Adhésion fondatrice de cinq ans",'mem.t3_l1':"Tous les privilèges Résident, pendant cinq ans",'mem.t3_l2':"Réciprocité dans le réseau méditerranéen",'mem.t3_l3':"Rangement nominatif au pavillon",'mem.t3_l4':"Une place à la table des fondateurs",'mem.t3_l5':"Prospectus &amp; manuel annuels",'mem.t3_l6':"Deux cartes invité transmissibles chaque année",'mem.t3_price':"Sur invitation",
+  'mem.apply_h_left':"Comment candidater",'mem.apply_p1':"Les candidatures Résident et Ancre exigent une preuve de pratique régulière et un index à jour, ainsi qu'un parrain et un coparrain parmi les membres. Un bref entretien avec le secrétaire suit, et la candidature est examinée lors de l'assemblée saisonnière.",'mem.apply_p2':"La Carte Visiteur est ouverte à tous les joueurs en règle et est délivrée par retour.",'mem.apply_h_right':"Accès réciproque",'mem.apply_p3':"Les membres Ancre bénéficient d'accords réciproques avec un réseau choisi de clubs en Méditerranée orientale — Grèce, Chypre, côte adriatique et Algarve. Calendrier et contacts figurent dans le manuel des membres, mis à jour chaque février.",'mem.apply_cta':"Demander le prospectus",
+  'dome.quote':'La grande coupole bleue <em>de l\'Égée</em> se cintre au-dessus du parcours, du premier départ au dix-huitième green — <em>vibrante</em> au printemps, chaude en été, douce et lumineuse en hiver.<sup>*</sup>','dome.spring_l':"Printemps · Mar–Mai",'dome.spring_v':"Fleurs sauvages au rough ; les fairways sont au <em>plus vert</em>.",'dome.summer_l':"Été · Juin–Sept",'dome.summer_v':"Sec, lumineux, brise marine ; départ dès le <em>petit matin</em>.",'dome.winter_l':"Hiver · Déc–Fév",'dome.winter_v':"10–18 °C. <em>Calme</em>, le parcours rien que pour vous.",
+  'visit.h2':"Le parcours se trouve à <em>vingt-deux kilomètres</em> des portes de Rhodes.",'visit.addr_l':"Adresse",'visit.addr_v':"Afandou Golf Course<br/>85103 Rhodes, Grèce",'visit.contact_l':"Téléphone &amp; E-mail",'visit.byroad_l':"En voiture depuis",'visit.byroad_v':"Rhodes-ville <em>— 22 km</em><br/>Aéroport Diagoras <em>— 30 km</em><br/>Lindos <em>— 28 km</em>",'visit.byair_l':"En avion",'visit.byair_v':"Vols quotidiens vers Rhodes depuis Athènes via Aegean. Charters européens saisonniers directs vers Diagoras.",'visit.map_legend':"Rhodes — côte orientale · échelle approx.",'visit.rhodes_town':"Rhodes-ville",'visit.afandou':"Afandou ●",'visit.lindos':"Lindos",
+  'pat.h2':"Amis de la baie — <em>une petite constellation</em> de maisons qui maintiennent le parcours tel qu'il est, et tel qu'il a toujours été.",'pat.lede':"Le club est soutenu par une liste soigneusement choisie de partenaires principaux, mécènes et fournisseurs — une longue association avec des maisons qui partagent son sens du lieu, de la saison et du métier.",'pat.tier1_label':"Partenaires principaux",'pat.tier2_label':"Mécènes",'pat.tier3_label':"Fournisseurs",
+  'pat.p1_sub':"Distillateurs, Athènes depuis 1898",'pat.p2_sub':"Vins de Drama",'pat.p3_sub':"Montres &amp; instruments",'pat.p4_sub':"Pression à froid, Lindos",'pat.p5_sub':"Hôtels des îles",'pat.p6_sub':"Gréeurs de yachts depuis 1962",'pat.p7_sub':"Académies de golf",
+  'pat.aside_h':"Devenir partenaire",'pat.aside_p':"Les demandes de partenariat sont traitées par le secrétaire du club. Nous collaborons avec un petit nombre de maisons chaque saison, selon des termes qui respectent le domaine et la discrétion de nos membres.",'pat.aside_cta':"Écrire au secrétaire",
+  'cta.lead':"Départs dès l'<em>aube</em>. Greenfees, location et leçons <em>sur demande</em>.",'cta.btn_reserve':"Réserver un départ",'cta.btn_call':"Appeler le pro shop",
+  'foot.brand_em':"au bord de l'Égée.",'foot.h_course':"Parcours",'foot.h_visit':"Visite",'foot.find_us':"Nous trouver",'foot.l_reserve':"Réserver",'foot.h_letters':"Lettres de la baie",'foot.news_placeholder':"Votre adresse e-mail",'foot.news_button':"S'abonner →",'foot.news_thanks':"Merci ✓",'foot.news_note':"Notes saisonnières, météo et quelques mots du pro shop. Quatre fois par an.",'foot.credit':"Dessiné au niveau de la mer · Composé en Fraunces, Newsreader &amp; DM Mono",
+  'modal.eyebrow':"Pavillon des Membres · Accès restreint",'modal.title':"<em>Bienvenue</em>, à nouveau.",'modal.lede':"Les membres peuvent se connecter pour consulter horaires de départ, parcours récents, relevés et compétitions saisonnières.",'modal.email_l':"E-mail ou numéro de membre",'modal.pass_l':"Mot de passe",'modal.remember':"Se souvenir de cet appareil",'modal.forgot':"Oublié ?",'modal.submit':"Entrer dans le pavillon",'modal.foot':'Pas encore membre ? <a href="#membership" onclick="closeLogin()">Lire sur l\'adhésion</a>.','modal.disclaimer':"Démonstration uniquement — toute identification ouvre l'espace membres.",
+  'portal.brand_em':"· Pavillon des Membres",'portal.signout':"Déconnexion",'portal.kicker':"Καλημέρα · Bonjour",'portal.title':'Bon retour, <em><span id="portalFirst">{name}</span></em>.','portal.sub':"Le parcours est ouvert. Sud-est douze nœuds, vingt-quatre degrés. Les greens ont été tondus à l'aube ; le drapeau du 8 est à l'arrière-droite.",
+  'portal.handicap_l':"Index",'portal.handicap_sub':"↓ 0,4 depuis avril",'portal.rounds_l':"Parcours, 2026",'portal.rounds_sub':"en route pour 24",'portal.best_l':"Meilleure carte",'portal.best_sub':"7 mai · Medal",'portal.locker_l':"Casier",'portal.locker_sub':"deuxième rangée, nord",
+  'portal.tee_h':"Prochain départ",'portal.tee_cta':"Modifier →",'portal.tee_day':"SAM",'portal.tee_mon':"MAI",'portal.tee_time':"08:42 · Départ 1",'portal.tee_with':"avec <b>M. Stathakis</b>, <b>A. Voulgaris</b> et un invité",'portal.tee_btn_guest':"Ajouter invité",'portal.tee_btn_cart':"Réserver voiturette",'portal.tee_btn_cancel':"Annuler",
+  'portal.rounds_h':"Parcours récents",'portal.rounds_cta':"Tous →",'portal.r1_date':"12 mai",'portal.r2_date':"07 mai",'portal.r3_date':"28 avr",'portal.r4_date':"21 avr",'portal.r4_fmt':"Amical",'portal.r5_date':"14 avr",
+  'portal.events_h':"Agenda · à venir",'portal.events_cta':"S'inscrire →",'portal.ev1_date':"24 mai",'portal.ev1_name':"Stableford de Printemps",'portal.ev2_date':"07 juin",'portal.ev2_name':"Coupe de Lindos · deux jours",'portal.ev3_date':"21 juin",'portal.ev3_name':"Journée du Capitaine",'portal.ev4_date':"05 juil",'portal.ev4_name':"Trophée de l'Indépendance Grecque",'portal.ev5_date':"14 sept",'portal.ev5_name':"Plat Harradine · 50e",'status.open':"Ouvert",'status.entered':"Inscrit",'status.invitation':"Sur invitation",
+  'portal.account_h':"Compte",'portal.account_cta':"Relevés →",'portal.acc_balance_l':"Solde",'portal.acc_balance_v':"420,00 € <em>de crédit</em>",'portal.acc_tier_l':"Catégorie",'portal.acc_tier_v':"Résident · Année 4",'portal.acc_renewed_l':"Renouvelé",'portal.acc_renewed_v':"14 janvier 2026",'portal.acc_passes_l':"Cartes invité",'portal.acc_passes_v':"3 sur 4 disponibles, mai",'portal.acc_recip_l':"Accès réciproque",'portal.acc_recip_v':"Catégorie Ancre uniquement",
+  'portal.cond_h':"Sur le parcours aujourd'hui",'portal.cond_greens_l':"Greens",'portal.cond_greens_v':"Tondu · 3,2 mm · ferme",'portal.cond_fairways_l':"Fairways",'portal.cond_fairways_v':"Tondu · 14 mm",'portal.cond_pins_l':"Drapeaux",'portal.cond_pins_v':"Jour 2 · arrière-droite",'portal.cond_carts_l':"Voiturettes",'portal.cond_carts_v':"Sentier &amp; rough uniquement",'portal.cond_wind_l':"Vent",'portal.cond_wind_v':"SE 12 nds, rafales 17",'portal.cond_note_l':"Note",'portal.cond_note_v':"Nouveau placement du râteau, 8e green",
+  'portal.quick_h':"Rapide",'portal.q1':"Réserver une leçon",'portal.q2':"Commander au pro shop",'portal.q3':"Réserver la salle à manger",'portal.q4':"Soumettre une carte",'portal.q5':"Annuaire des membres",'portal.q6':"Règlement &amp; étiquette",'portal.foot_last':"Dernière connexion : 11 mai, 19:04 · Rhodes"
+};
+
+/* ============================================================ Hole notes per language */
+const HOLE_NOTES = {
+  en:[
+    "A welcoming opener — a long par four sweeping toward the morning sun.",
+    "A three-shot par five that rewards a brave second over the cross-bunker.",
+    "Signature short hole, falling toward an olive grove.",
+    "Tight tee shot, with the prevailing wind helping you home.",
+    "A subtle dogleg left — favour the right side of the fairway.",
+    "The longest hole of the front — a reachable five for the brave.",
+    "Carry the front bunker; the green slopes gently from back to front.",
+    "Sea-facing tee. The Aegean to your left, the entire round at your feet.",
+    "Back to the clubhouse beneath the olives — the easiest hole to misread.",
+    "The second loop begins. A muscular par four with bunkers down the right.",
+    "Signature par five — a sweeping right-hand curve along the inland boundary.",
+    "A drivable four for the long and the foolish.",
+    "All carry over a small pond — keep the head still.",
+    "The wind awakens here; aim a club more than you think.",
+    "Two well-shaped shots required; no place to bail.",
+    "A genuine birdie chance — but watch the cross-fairway bunker on the second.",
+    "The penultimate test — long iron to a raised green, framed by cypress.",
+    "Home in front of the clubhouse, the bay glinting beyond the eighteenth green."
+  ],
+  el:[
+    "Φιλόξενο εναρκτήριο — ένα μακρύ παρ 4 που στρέφει προς τον πρωινό ήλιο.",
+    "Παρ 5 τριών χτυπημάτων που ανταμείβει ένα γενναίο δεύτερο πάνω από το cross-bunker.",
+    "Signature κοντή οπή, που κατηφορίζει προς έναν ελαιώνα.",
+    "Στενό tee shot, με τον επικρατούντα άνεμο να σας στέλνει σπίτι.",
+    "Ένα λεπτό dogleg αριστερά — προτιμήστε τη δεξιά πλευρά του fairway.",
+    "Η μακρύτερη οπή του πρώτου μισού — πεντάρι προσιτό στους θαρραλέους.",
+    "Περάστε πάνω από τον μπροστινό bunker· το green γέρνει απαλά από πίσω προς τα μπρος.",
+    "Tee με θέα στη θάλασσα. Το Αιγαίο στα αριστερά σας, ολόκληρος ο γύρος στα πόδια σας.",
+    "Επιστροφή στο clubhouse κάτω από τις ελιές — η ευκολότερη οπή που διαβάζεται λάθος.",
+    "Αρχίζει ο δεύτερος γύρος. Ένα στιβαρό παρ 4 με bunkers κατά μήκος της δεξιάς πλευράς.",
+    "Signature παρ 5 — μια εκτεταμένη δεξιά καμπύλη κατά μήκος της ενδοχώρας.",
+    "Παρ 4 με δυνατότητα drive για τους μακρινούς και τους τολμηρούς.",
+    "Όλο carry πάνω από μια μικρή λιμνούλα — κρατήστε το κεφάλι σταθερό.",
+    "Εδώ ξυπνά ο άνεμος· σκοπεύστε ένα μπαστούνι παραπάνω.",
+    "Δύο καλοδουλεμένα χτυπήματα απαιτούνται· δεν υπάρχει χώρος για διαφυγή.",
+    "Πραγματική ευκαιρία για birdie — προσοχή στο cross-fairway bunker στο δεύτερο.",
+    "Η προτελευταία δοκιμασία — μακρύ σίδερο σε υπερυψωμένο green, με πλαίσιο από κυπαρίσσια.",
+    "Επιστροφή μπροστά στο clubhouse, με τον κόλπο να γυαλίζει πέρα από το δέκατο όγδοο green."
+  ],
+  de:[
+    "Freundlicher Auftakt — ein langes Par vier, das sich zur Morgensonne neigt.",
+    "Ein Drei-Schlag-Par-fünf, das einen mutigen zweiten über den Cross-Bunker belohnt.",
+    "Signature-Kurzloch, das zu einem Olivenhain hinabfällt.",
+    "Enger Abschlag, mit Rückenwind zum Grün.",
+    "Ein subtiles Linksdogleg — bevorzugen Sie die rechte Fairway-Seite.",
+    "Das längste Loch der ersten Neun — eine erreichbare Fünf für Mutige.",
+    "Über den vorderen Bunker tragen; das Grün neigt sich sanft von hinten nach vorn.",
+    "Abschlag mit Blick aufs Meer. Die Ägäis zur Linken, die ganze Runde zu Ihren Füßen.",
+    "Zurück zum Klubhaus unter den Oliven — das am leichtesten falsch zu lesende Loch.",
+    "Die zweite Schleife beginnt. Ein muskulöses Par vier mit Bunkern rechts.",
+    "Signature-Par-fünf — eine ausgreifende Rechtskurve entlang der Inland-Grenze.",
+    "Ein anfahrbares Par vier — für die Langen und die Tollkühnen.",
+    "Volle Strecke über einen kleinen Teich — Kopf ruhig halten.",
+    "Hier erwacht der Wind; planen Sie einen Schläger mehr ein.",
+    "Zwei gut geformte Schläge nötig; keinen Ausweg.",
+    "Echte Birdie-Chance — Vorsicht beim Cross-Fairway-Bunker beim zweiten Schlag.",
+    "Die vorletzte Prüfung — ein langes Eisen auf ein erhöhtes Grün, eingerahmt von Zypressen.",
+    "Heim vor das Klubhaus — die Bucht glitzert hinter dem achtzehnten Grün."
+  ],
+  it:[
+    "Apertura cordiale — un lungo par quattro che svolta verso il sole del mattino.",
+    "Un par cinque in tre colpi che premia un coraggioso secondo sopra il cross-bunker.",
+    "Buca corta emblematica, in discesa verso un uliveto.",
+    "Tee shot stretto, con il vento dominante che ti porta a casa.",
+    "Un dogleg sinistro sottile — favorisci il lato destro del fairway.",
+    "La buca più lunga della prima nove — un cinque raggiungibile per i temerari.",
+    "Supera il bunker anteriore; il green pende dolcemente da dietro a davanti.",
+    "Tee fronte mare. L'Egeo a sinistra, l'intero giro ai tuoi piedi.",
+    "Ritorno alla clubhouse sotto gli ulivi — la buca più facile da leggere male.",
+    "Inizia la seconda nove. Un par quattro robusto con bunker lungo la destra.",
+    "Par cinque emblematico — un'ampia curva a destra lungo il confine interno.",
+    "Un par quattro raggiungibile col drive — per i lunghi e i temerari.",
+    "Tutto carry sopra un piccolo stagno — testa ferma.",
+    "Qui il vento si sveglia; calcola un bastone in più.",
+    "Servono due colpi ben modellati; nessuna via di fuga.",
+    "Vera occasione di birdie — attenzione al cross-bunker sul secondo.",
+    "La penultima prova — ferro lungo a un green sopraelevato, incorniciato dai cipressi.",
+    "A casa davanti alla clubhouse, la baia che brilla oltre il diciottesimo green."
+  ],
+  es:[
+    "Apertura amable — un par cuatro largo que se inclina hacia el sol matinal.",
+    "Un par cinco de tres golpes que premia un valiente segundo sobre el cross-bunker.",
+    "Hoyo corto emblemático, que cae hacia un olivar.",
+    "Tee shot estrecho, con el viento dominante a favor.",
+    "Un dogleg izquierdo sutil — favorezca el lado derecho de la calle.",
+    "El hoyo más largo de la primera vuelta — un cinco alcanzable para los valientes.",
+    "Lleve la bola sobre el bunker delantero; el green cae suavemente de atrás hacia adelante.",
+    "Tee de cara al mar. El Egeo a su izquierda, toda la ronda a sus pies.",
+    "De vuelta a la casa club bajo los olivos — el hoyo más fácil de malinterpretar.",
+    "Empieza la segunda vuelta. Un par cuatro vigoroso con bunkers a la derecha.",
+    "Par cinco emblemático — una amplia curva a la derecha por el límite interior.",
+    "Un par cuatro alcanzable con drive — para los largos y los temerarios.",
+    "Todo aire sobre un pequeño estanque — mantenga la cabeza quieta.",
+    "Aquí despierta el viento; calcule un palo más de lo que cree.",
+    "Se necesitan dos golpes bien dibujados; sin escapatoria.",
+    "Verdadera oportunidad de birdie — atento al cross-bunker en el segundo.",
+    "La penúltima prueba — hierro largo a un green elevado, enmarcado por cipreses.",
+    "A casa frente a la casa club, la bahía brillando más allá del green dieciocho."
+  ],
+  fr:[
+    "Ouverture cordiale — un long par quatre qui s'incline vers le soleil du matin.",
+    "Un par cinq en trois coups qui récompense un second courageux par-dessus le cross-bunker.",
+    "Trou court emblématique, qui descend vers une oliveraie.",
+    "Tee-shot étroit, avec le vent dominant qui vous ramène.",
+    "Un dogleg gauche subtil — privilégiez le côté droit du fairway.",
+    "Le trou le plus long de l'aller — un cinq atteignable pour les audacieux.",
+    "Passez le bunker avant ; le green s'incline doucement d'arrière en avant.",
+    "Départ face à la mer. L'Égée à votre gauche, tout le parcours à vos pieds.",
+    "Retour au clubhouse sous les oliviers — le trou le plus facile à mal lire.",
+    "La seconde boucle commence. Un par quatre musclé avec des bunkers à droite.",
+    "Par cinq emblématique — une longue courbe à droite le long de la limite intérieure.",
+    "Un par quatre que l'on peut atteindre au drive — pour les longs et les téméraires.",
+    "Tout porté au-dessus d'un petit étang — tête immobile.",
+    "Ici le vent s'éveille ; comptez un club de plus que vous ne le pensez.",
+    "Deux coups bien dessinés exigés ; pas de sortie.",
+    "Vraie chance de birdie — attention au cross-bunker sur le second coup.",
+    "L'avant-dernière épreuve — long fer vers un green surélevé, encadré de cyprès.",
+    "Retour devant le clubhouse, la baie scintillant au-delà du dix-huitième green."
+  ]
+};
+
+/* ============================================================ apply / switcher */
+function escHtml(s){
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function applyI18n(){
+  const dict = T[currentLang] || T.en;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const v = dict[el.dataset.i18n];
+    if(v !== undefined) el.innerHTML = v;
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const v = dict[el.dataset.i18nPlaceholder];
+    if(v !== undefined) el.placeholder = v;
+  });
+  renderHoleNotes();
+  renderPortalTitle();
+}
+
+function renderHoleNotes(){
+  const notes = HOLE_NOTES[currentLang] || HOLE_NOTES.en;
+  document.querySelectorAll('.hole .note').forEach(el => {
+    const i = parseInt(el.dataset.holeI, 10);
+    if(!Number.isNaN(i) && notes[i]) el.textContent = notes[i];
+  });
+}
+
+function renderPortalTitle(){
+  const dict = T[currentLang] || T.en;
+  const tpl = dict['portal.title'] || 'Welcome back, <em><span id="portalFirst">{name}</span></em>.';
+  const node = document.getElementById('portalTitle');
+  if(node) node.innerHTML = tpl.replace('{name}', escHtml(currentName));
+}
+
+function setLang(lang){
+  if(!T[lang]) lang = 'en';
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  const code = document.getElementById('langCode');
+  if(code) code.textContent = lang.toUpperCase();
+  document.querySelectorAll('#langMenu li').forEach(li =>
+    li.classList.toggle('active', li.dataset.lang === lang)
+  );
+  applyI18n();
+  try{ localStorage.setItem('afandou_lang', lang); }catch(e){}
+}
+
+function toggleLang(e){
+  if(e) e.stopPropagation();
+  const el = document.getElementById('lang');
+  const menu = document.getElementById('langMenu');
+  if(!el || !menu) return;
+  const open = el.classList.toggle('open');
+  menu.hidden = !open;
+  el.querySelector('.lang-toggle').setAttribute('aria-expanded', open);
+}
+
+(function initLang(){
+  const menu = document.getElementById('langMenu');
+  if(menu){
+    menu.addEventListener('click', e => {
+      const li = e.target.closest('[data-lang]');
+      if(!li) return;
+      setLang(li.dataset.lang);
+      toggleLang();
+    });
+  }
+  document.addEventListener('click', e => {
+    const el = document.getElementById('lang');
+    if(el && !el.contains(e.target) && el.classList.contains('open')) toggleLang();
+  });
+
+  const supported = ['en','el','de','it','es','fr'];
+  let stored = null;
+  try{ stored = localStorage.getItem('afandou_lang'); }catch(e){}
+  const browser = (navigator.language || 'en').slice(0,2).toLowerCase();
+  const initial = supported.indexOf(stored) >= 0 ? stored
+                : (supported.indexOf(browser) >= 0 ? browser : 'en');
+  setLang(initial);
+})();
+</script>
+</body>
+</html>
